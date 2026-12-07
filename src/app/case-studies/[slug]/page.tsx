@@ -7,7 +7,7 @@ import { PageHero } from "@/components/Hero";
 import { FadeUp, Item, Lines, MountUp, Stagger, Unveil } from "@/components/motion";
 import { ArrowUpRight, Check, Container, Label, Ph, Tag } from "@/components/ui";
 import { caseStudies, getCaseStudy } from "@/content/caseStudies";
-import { caseMedia } from "@/content/media";
+import { caseMedia, media } from "@/content/media";
 
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
@@ -34,6 +34,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const idx = caseStudies.findIndex((x) => x.slug === c.slug);
   const next = caseStudies[(idx + 1) % caseStudies.length];
   const m = caseMedia(c.slug);
+  const extras = media.caseExtras[c.slug] ?? [{ brief: `${c.client}: team working session` }, { brief: `${c.client}: product in use` }];
   const meta = [
     { k: "Client", v: c.client },
     { k: "Industry", v: caseIndustry[c.slug] ?? c.sector },
@@ -127,10 +128,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
               <div className="mt-14 grid gap-4 sm:grid-cols-2">
                 <FadeUp>
-                  <Ph label={`${c.client}: team working session`} variant={idx + 2} tone="sky" className="aspect-[4/3] rounded-[20px]" />
+                  <Ph label={extras[0].brief} src={extras[0].src} variant={idx + 2} tone="sky" className="aspect-[4/3] rounded-[20px]" />
                 </FadeUp>
                 <FadeUp delay={0.1}>
-                  <Ph label={`${c.client}: product in use`} variant={idx + 3} className="aspect-[4/3] rounded-[20px]" />
+                  <Ph label={extras[1].brief} src={extras[1].src} variant={idx + 3} className="aspect-[4/3] rounded-[20px]" />
                 </FadeUp>
               </div>
             </div>

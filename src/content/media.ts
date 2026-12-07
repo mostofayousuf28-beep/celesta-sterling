@@ -9,12 +9,8 @@ export type Media = { brief: string; src?: string };
 export const media = {
   heroCard: { brief: "Founders celebrating a closed round, laptop and coffee" } as Media,
   approach: { brief: "Consultant and founder working through a financial model at a desk" } as Media,
-  about1: { brief: "Strategy workshop, sticky notes on glass wall" } as Media,
   aboutValues: { brief: "Portrait: Celesta consultant, navy blazer, soft blue studio" } as Media,
   contact: { brief: "Portrait: Radin Ahmed in the Gulshan office" } as Media,
-  faq: { brief: "Small portrait of a Celesta consultant" } as Media,
-  pricing: { brief: "Abstract: blue paper planes in formation" } as Media,
-  toolsHero: { brief: "Abstract: glowing financial chart on a dark desk" } as Media,
 
   services: {
     "startups-ventures": { brief: "Founder pitching to investors, deck on screen" },
@@ -28,6 +24,12 @@ export const media = {
     "fitmate-second-wind": { brief: "Members training in a bright Dhaka gym" },
     "lazychat-concept-to-capital": { brief: "Online seller answering chats on a phone" },
   } as Record<string, Media>,
+
+  caseExtras: {
+    "tipsoi-vision-to-100k-backing": [{ brief: "Tipsoi: team working session" }, { brief: "Tipsoi: product in use" }],
+    "fitmate-second-wind": [{ brief: "FitMate: team working session" }, { brief: "FitMate: product in use" }],
+    "lazychat-concept-to-capital": [{ brief: "LazyChat: team working session" }, { brief: "LazyChat: product in use" }],
+  } as Record<string, Media[]>,
 
   posts: {
     "pitch-deck-design-investors-read": { brief: "Pitch deck slides spread on a table" },
