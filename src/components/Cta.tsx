@@ -18,12 +18,12 @@ export function CtaSection({
   body?: string;
 }) {
   return (
-    <section className="px-2.5 sm:px-3">
-      <div className="relative isolate overflow-hidden rounded-[24px] text-white sm:rounded-[28px]">
+    <section className="mx-auto max-w-[1160px] px-4 pt-6 sm:px-8">
+      <div className="relative isolate overflow-hidden rounded-[24px] text-white shadow-[0_50px_100px_-50px_rgba(50,12,52,0.55)]">
         <Image src="/images/hero-dusk.jpg" alt="" fill sizes="100vw" className="object-cover object-[60%_50%]" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#1a0a1c]/80 via-[#1a0a1c]/35 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#120613]/60 via-transparent to-transparent" />
-        <div className="relative mx-auto flex min-h-[400px] max-w-[1160px] flex-col justify-center px-6 py-16 sm:min-h-[440px] sm:px-12 sm:py-20">
+        <div className="relative flex min-h-[400px] flex-col justify-center px-7 py-16 sm:min-h-[460px] sm:px-14 sm:py-20">
           <h2 className="max-w-[760px] text-[34px] leading-[1.08] font-medium tracking-[-0.035em] sm:text-[44px] lg:text-[50px]">
             <Lines lines={title} />
           </h2>

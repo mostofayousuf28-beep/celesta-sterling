@@ -10,7 +10,7 @@ import { Carousel } from "@/components/Carousel";
 import { PricingSection } from "@/components/Pricing";
 import { DrawLine, FadeUp, Item, Lines, MountUp, StackList, Stagger, Unveil } from "@/components/motion";
 import { ArrowUpRight, Avatars, Btn, Check, Container, Cross, DuskBg, H2, Label, Ph } from "@/components/ui";
-import { LogoMark } from "@/components/Logo";
+import { LogoImage, LogoMark } from "@/components/Logo";
 import { caseStudies } from "@/content/caseStudies";
 import { clients, homeFaqs, stats, testimonials } from "@/content/company";
 import { media } from "@/content/media";
@@ -455,7 +455,7 @@ function WhyCelesta() {
         <div className="mx-auto max-w-[720px] text-center">
           <FadeUp>
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-4 py-1.5 text-[11.5px] font-medium tracking-[0.16em] text-fg uppercase">
-              <LogoMark className="h-2.5 w-2.5 text-brand" /> The difference
+              <LogoMark className="h-3 w-3" /> The difference
             </span>
           </FadeUp>
           <h2 className="mt-6 text-[30px] leading-[1.12] font-medium tracking-[-0.03em] text-balance sm:text-[44px]">
@@ -488,9 +488,9 @@ function WhyCelesta() {
           <FadeUp delay={0.12}>
             <div className="relative h-full overflow-hidden rounded-[22px] p-7 text-white shadow-[0_40px_80px_-40px_rgba(50,12,52,0.6)] sm:p-9">
               <DuskBg scene="dune" shade={0.45} />
-              <p className="relative flex items-center gap-2.5 font-display text-[19px] tracking-[-0.015em]">
-                <LogoMark className="h-4 w-4 text-glow" /> Celesta
-              </p>
+              <div className="relative">
+                <LogoImage className="h-[22px] w-auto" />
+              </div>
               <ul className="relative mt-7 grid gap-4">
                 {us.map((t) => (
                   <li key={t} className="flex items-center gap-3.5 text-[15.5px]">

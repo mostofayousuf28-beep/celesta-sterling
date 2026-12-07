@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     siteName: "Celesta Advisory",
     type: "website",
   },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/icon.png", apple: "/icon.png" },
 };
 
 export const viewport: Viewport = {
