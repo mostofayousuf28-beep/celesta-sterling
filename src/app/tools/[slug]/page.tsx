@@ -6,7 +6,7 @@ import { PageHero } from "@/components/Hero";
 import { Icon } from "@/components/Icon";
 import { FadeUp, Item, MountUp, Stagger } from "@/components/motion";
 import { ToolRenderer } from "@/components/tools/ToolRenderer";
-import { Btn, Check, Container, Label } from "@/components/ui";
+import { Btn, Check, Container, DuskBg, Label } from "@/components/ui";
 import { getTool, tools } from "@/content/tools";
 import { site } from "@/lib/site";
 
@@ -71,8 +71,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 </div>
               </FadeUp>
               <FadeUp delay={0.18} className="h-full">
-                <div className="relative h-full overflow-hidden rounded-[20px] bg-deep p-6 text-white">
-                  <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-[radial-gradient(closest-side,rgba(232,140,206,0.45),transparent)]" />
+                <div className="relative h-full overflow-hidden rounded-[20px] p-6 text-white">
+                  <DuskBg scene="hills" shade={0.4} />
                   <p className="relative font-display text-[21px] leading-tight tracking-[-0.02em]">Want a second pair of eyes on the results?</p>
                   <p className="relative mt-2 text-[14px] text-white/70">We&apos;ll review them with you on a free 30-minute call.</p>
                   <Btn href={site.calendly} variant="white" className="relative mt-5">

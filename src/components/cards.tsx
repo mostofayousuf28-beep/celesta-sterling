@@ -6,7 +6,7 @@ import { formatDate } from "@/content/posts";
 import type { ToolMeta } from "@/content/tools";
 import { caseMedia, postMedia, serviceMedia } from "@/content/media";
 import { Icon } from "./Icon";
-import { ArrowUpRight, Ph, Tag } from "./ui";
+import { ArrowUpRight, DuskBg, Ph, Tag } from "./ui";
 
 export const caseIndustry: Record<string, string> = {
   "tipsoi-vision-to-100k-backing": "B2B SaaS",
@@ -114,13 +114,11 @@ export function ToolCard({ t, i, big = false }: { t: ToolMeta; i: number; big?: 
       href={`/tools/${t.slug}`}
       className={`group relative flex h-full flex-col overflow-hidden rounded-[22px] border p-6 transition-all duration-500 hover:-translate-y-1 sm:p-7 ${
         big
-          ? "border-transparent bg-deep text-white"
+          ? "border-transparent text-white"
           : "border-line bg-surface hover:border-brand/30 hover:shadow-[0_30px_60px_-35px_rgba(50,12,52,0.4)]"
       }`}
     >
-      {big && (
-        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(232,140,206,0.45),transparent)]" />
-      )}
+      {big && <DuskBg scene="dune" shade={0.4} />}
       <div className="relative flex items-center justify-between">
         <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${big ? "bg-white/10" : "bg-surface-3 text-fg"}`}>
           <Icon name={t.icon} className="h-5 w-5" />

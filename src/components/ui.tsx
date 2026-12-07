@@ -241,3 +241,23 @@ export function IconCircle({ children, light = false }: { children: ReactNode; l
     </span>
   );
 }
+
+const dusk = {
+  canyon: { src: "/images/portrait-dusk.jpg", pos: "50% 40%" },
+  hills: { src: "/images/panel-dusk.jpg", pos: "50% 50%" },
+  dune: { src: "/images/hero-dusk.jpg", pos: "60% 50%" },
+};
+
+/**
+ * Dusk landscape behind a feature card (Celesta's signature card theme).
+ * Put it first inside a `relative overflow-hidden` card and give the content `relative`.
+ */
+export function DuskBg({ scene = "canyon", shade = 0.5 }: { scene?: keyof typeof dusk; shade?: number }) {
+  const d = dusk[scene];
+  return (
+    <>
+      <Image src={d.src} alt="" fill sizes="(max-width: 768px) 100vw, 40vw" className="pointer-events-none object-cover" style={{ objectPosition: d.pos }} />
+      <div className="pointer-events-none absolute inset-0" style={{ background: `linear-gradient(180deg, rgba(26,10,28,${shade - 0.15}) 0%, rgba(26,10,28,${shade}) 55%, rgba(20,8,22,${shade + 0.2}) 100%)` }} />
+    </>
+  );
+}

@@ -5,7 +5,7 @@ import { caseIndustry } from "@/components/cards";
 import { CtaSection } from "@/components/Cta";
 import { PageHero } from "@/components/Hero";
 import { FadeUp, Item, Lines, MountUp, Stagger, Unveil } from "@/components/motion";
-import { ArrowUpRight, Check, Container, Label, Ph, Tag } from "@/components/ui";
+import { ArrowUpRight, Check, Container, DuskBg, Label, Ph, Tag } from "@/components/ui";
 import { caseStudies, getCaseStudy } from "@/content/caseStudies";
 import { caseMedia, media } from "@/content/media";
 
@@ -68,11 +68,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <div className="grid gap-12 lg:grid-cols-[320px_1fr] lg:gap-16">
             <aside className="lg:sticky lg:top-28 lg:self-start">
               <FadeUp>
-                <div className="overflow-hidden rounded-[22px] bg-deep p-7 text-white">
-                  <p className="text-[11.5px] tracking-[0.14em] text-white/55 uppercase">Headline result</p>
-                  <p className="mt-4 font-display text-[52px] leading-none font-medium tracking-[-0.045em]">{c.headline.value}</p>
-                  <p className="mt-3 text-[15px] text-white/75">{c.headline.label}</p>
-                  <div className="mt-7 grid gap-3 border-t border-white/12 pt-6">
+                <div className="relative overflow-hidden rounded-[22px] p-7 text-white">
+                  <DuskBg scene="canyon" />
+                  <p className="relative text-[11.5px] tracking-[0.14em] text-white/55 uppercase">Headline result</p>
+                  <p className="relative mt-4 font-display text-[52px] leading-none font-medium tracking-[-0.045em]">{c.headline.value}</p>
+                  <p className="relative mt-3 text-[15px] text-white/75">{c.headline.label}</p>
+                  <div className="relative mt-7 grid gap-3 border-t border-white/15 pt-6">
                     {c.results.map((r) => (
                       <p key={r} className="flex items-start gap-3 text-[14.5px] leading-snug">
                         <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-deep">

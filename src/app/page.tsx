@@ -9,7 +9,8 @@ import { Industries } from "@/components/Industries";
 import { Carousel } from "@/components/Carousel";
 import { PricingSection } from "@/components/Pricing";
 import { DrawLine, FadeUp, Item, Lines, MountUp, StackList, Stagger, Unveil } from "@/components/motion";
-import { ArrowUpRight, Avatars, Btn, Check, Container, Cross, H2, Label, Ph } from "@/components/ui";
+import { ArrowUpRight, Avatars, Btn, Check, Container, Cross, DuskBg, H2, Label, Ph } from "@/components/ui";
+import { LogoMark } from "@/components/Logo";
 import { caseStudies } from "@/content/caseStudies";
 import { clients, homeFaqs, stats, testimonials } from "@/content/company";
 import { media } from "@/content/media";
@@ -378,10 +379,13 @@ function Stars({ light = false }: { light?: boolean }) {
 function Quote({ t, deep = false }: { t: { quote: string; name: string; role: string; company: string }; deep?: boolean }) {
   const navy = deep;
   return (
-    <figure className={`flex min-h-[300px] flex-col rounded-[22px] p-6 sm:p-8 ${navy ? "bg-deep text-white" : "border border-line bg-surface"}`}>
-      <Stars light={navy} />
-      <blockquote className={`mt-6 font-display text-[18px] leading-[1.4] tracking-[-0.015em] ${navy ? "" : "text-fg"}`}>“{t.quote}”</blockquote>
-      <figcaption className="mt-auto flex items-center gap-3 pt-8">
+    <figure className={`relative flex min-h-[300px] flex-col overflow-hidden rounded-[22px] p-6 sm:p-8 ${navy ? "text-white" : "border border-line bg-surface"}`}>
+      {navy && <DuskBg scene="hills" shade={0.4} />}
+      <div className="relative">
+        <Stars light={navy} />
+      </div>
+      <blockquote className={`relative mt-6 font-display text-[18px] leading-[1.4] tracking-[-0.015em] ${navy ? "" : "text-fg"}`}>“{t.quote}”</blockquote>
+      <figcaption className="relative mt-auto flex items-center gap-3 pt-8">
         <span className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-[12px] font-semibold ${navy ? "bg-white/15" : "bg-surface-3 text-fg"}`}>
           {t.name
             .split(" ")
@@ -403,11 +407,12 @@ function Quote({ t, deep = false }: { t: { quote: string; name: string; role: st
 function StatCard({ big, label, sub, deep = false }: { big: string; label: string; sub: string; deep?: boolean }) {
   const navy = deep;
   return (
-    <div className={`relative flex min-h-[300px] flex-col overflow-hidden rounded-[22px] p-6 sm:p-8 ${navy ? "bg-gradient-to-br from-brand to-deep text-white" : "border border-line bg-surface"}`}>
-      <p className="text-[12px] tracking-[0.14em] uppercase opacity-60">In numbers</p>
-      <p className="mt-auto font-display text-[56px] leading-none font-medium tracking-[-0.05em]">{big}</p>
-      <p className="mt-6 text-[15px] font-medium">{label}</p>
-      <p className={`mt-1 text-[14px] ${navy ? "text-white/70" : "text-muted"}`}>{sub}</p>
+    <div className={`relative flex min-h-[300px] flex-col overflow-hidden rounded-[22px] p-6 sm:p-8 ${navy ? "text-white" : "border border-line bg-surface"}`}>
+      {navy && <DuskBg scene="canyon" shade={0.45} />}
+      <p className="relative text-[12px] tracking-[0.14em] uppercase opacity-60">In numbers</p>
+      <p className="relative mt-auto font-display text-[56px] leading-none font-medium tracking-[-0.05em]">{big}</p>
+      <p className="relative mt-6 text-[15px] font-medium">{label}</p>
+      <p className={`relative mt-1 text-[14px] ${navy ? "text-white/70" : "text-muted"}`}>{sub}</p>
     </div>
   );
 }
@@ -430,50 +435,74 @@ function Result({ client, text, href, metric }: { client: string; text: string; 
 
 /* ───────────────── 10. Why Celesta ───────────────── */
 function WhyCelesta() {
-  const rows: [string, string][] = [
-    ["Frameworks borrowed from other markets", "Built around Bangladesh's market and its investors"],
-    ["Deck handed over, then they're gone", "We stay through the raise, the pivot and the next round"],
-    ["Senior partner in the pitch, juniors on the work", "The people you meet are the people doing the work"],
-    ["Advice that stops at recommendations", "We co-create and execute alongside your team"],
-    ["Fees out of reach for growing companies", "Scoped projects and retainers that fit your stage"],
+  const them = [
+    "Generic frameworks reused everywhere",
+    "A report handed over, then gone",
+    "Advice without the numbers behind it",
+    "Senior people sell, juniors deliver",
+    "Billed by the hour",
+  ];
+  const us = [
+    "Research-led, built for your context",
+    "We stay through execution",
+    "Scenario models behind every call",
+    "Senior advisors on every engagement",
+    "Scoped and priced by outcome",
   ];
   return (
     <section className="py-16 sm:py-24">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <FadeUp>
-              <Label>Why Celesta</Label>
-            </FadeUp>
-            <H2 className="mt-5">
-              <Lines lines={["Why businesses", "choose Celesta"]} />
-            </H2>
-            <FadeUp delay={0.15}>
-              <p className="mt-5 max-w-[360px] text-[15.5px] leading-relaxed text-muted">A partner from the first question to the final number.</p>
-            </FadeUp>
-          </div>
-          <div>
-            <div className="grid grid-cols-2 gap-6 border-b border-line pb-4 text-[12px] tracking-[0.12em] uppercase">
-              <span className="text-muted">Typical consultancies</span>
-              <span className="text-brand">With Celesta</span>
+        <div className="mx-auto max-w-[720px] text-center">
+          <FadeUp>
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-4 py-1.5 text-[11.5px] font-medium tracking-[0.16em] text-fg uppercase">
+              <LogoMark className="h-2.5 w-2.5 text-brand" /> The difference
+            </span>
+          </FadeUp>
+          <h2 className="mt-6 text-[30px] leading-[1.12] font-medium tracking-[-0.03em] text-balance sm:text-[44px]">
+            <Lines
+              lines={[
+                "Typical consulting falls short.",
+                <span key="b" className="text-muted">
+                  Here&apos;s why businesses choose <span className="text-brand">Celesta.</span>
+                </span>,
+              ]}
+            />
+          </h2>
+        </div>
+        <div className="mx-auto mt-12 grid max-w-[980px] gap-4 md:grid-cols-2">
+          <FadeUp>
+            <div className="h-full rounded-[22px] border border-line bg-surface/60 p-7 sm:p-9">
+              <p className="font-display text-[19px] tracking-[-0.015em] text-muted">Typical consultancy</p>
+              <ul className="mt-7 grid gap-4">
+                {them.map((t) => (
+                  <li key={t} className="flex items-center gap-3.5 text-[15.5px] text-muted">
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line">
+                      <Cross className="h-2.5 w-2.5" />
+                    </span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <Stagger gap={0.07}>
-              {rows.map(([a, b]) => (
-                <Item key={a} y={14}>
-                  <div className="grid grid-cols-2 gap-6 border-b border-line py-4 text-[15px] leading-snug">
-                    <span className="flex items-start gap-2.5 text-muted">
-                      <Cross className="mt-0.5 h-4 w-4 shrink-0 opacity-50" />
-                      {a}
+          </FadeUp>
+          <FadeUp delay={0.12}>
+            <div className="relative h-full overflow-hidden rounded-[22px] p-7 text-white shadow-[0_40px_80px_-40px_rgba(50,12,52,0.6)] sm:p-9">
+              <DuskBg scene="dune" shade={0.45} />
+              <p className="relative flex items-center gap-2.5 font-display text-[19px] tracking-[-0.015em]">
+                <LogoMark className="h-4 w-4 text-glow" /> Celesta
+              </p>
+              <ul className="relative mt-7 grid gap-4">
+                {us.map((t) => (
+                  <li key={t} className="flex items-center gap-3.5 text-[15.5px]">
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#241025]">
+                      <Check className="h-3 w-3" />
                     </span>
-                    <span className="flex items-start gap-2.5 text-fg">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                      {b}
-                    </span>
-                  </div>
-                </Item>
-              ))}
-            </Stagger>
-          </div>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </FadeUp>
         </div>
       </Container>
     </section>
