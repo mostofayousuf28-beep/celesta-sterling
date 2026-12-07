@@ -9,7 +9,7 @@ export type Media = { brief: string; src?: string };
 export const media = {
   heroCard: { brief: "Founders celebrating a closed round, laptop and coffee" } as Media,
   approach: { brief: "Consultant and founder working through a financial model at a desk" } as Media,
-  aboutValues: { brief: "Portrait: Celesta consultant, navy blazer, soft blue studio" } as Media,
+  aboutValues: { brief: "Hands arranging strategy cards on a table" } as Media,
   contact: { brief: "Portrait: Radin Ahmed in the Gulshan office" } as Media,
 
   services: {
