@@ -28,7 +28,7 @@ export function serviceTags(s: Service) {
 export function ServiceCard({ s, i }: { s: Service; i: number }) {
   const m = serviceMedia(s.slug);
   return (
-    <article className="grid overflow-hidden rounded-[24px] border border-line bg-surface p-3 shadow-[0_30px_80px_-40px_rgba(10,30,90,0.35)] md:grid-cols-[0.95fr_1.05fr] md:gap-2">
+    <article className="grid overflow-hidden rounded-[24px] border border-line bg-surface p-3 shadow-[0_30px_80px_-40px_rgba(50,12,52,0.35)] md:grid-cols-[0.95fr_1.05fr] md:gap-2">
       <Ph label={m.brief} src={m.src} variant={i} className="aspect-[4/3] rounded-[18px] md:aspect-auto md:min-h-[400px]" />
       <div className="flex flex-col p-4 sm:p-7">
         <div className="flex items-center justify-between">
@@ -70,7 +70,7 @@ export function CaseCard({ c, i = 0 }: { c: CaseStudy; i?: number }) {
         <span className="absolute top-3 left-3 rounded-full bg-black/30 px-3 py-1 text-[12px] text-white backdrop-blur-md">
           {caseIndustry[c.slug] ?? c.sector.split("·")[0]}
         </span>
-        <span className="absolute top-3 right-3 inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white text-[#12245a] opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+        <span className="absolute top-3 right-3 inline-flex h-9 w-9 translate-y-2 items-center justify-center rounded-full bg-white text-deep opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
           <ArrowUpRight />
         </span>
       </div>
@@ -114,12 +114,12 @@ export function ToolCard({ t, i, big = false }: { t: ToolMeta; i: number; big?: 
       href={`/tools/${t.slug}`}
       className={`group relative flex h-full flex-col overflow-hidden rounded-[22px] border p-6 transition-all duration-500 hover:-translate-y-1 sm:p-7 ${
         big
-          ? "border-transparent bg-[#12245a] text-white dark:bg-[#0f2160]"
-          : "border-line bg-surface hover:border-brand/30 hover:shadow-[0_30px_60px_-35px_rgba(10,30,90,0.4)]"
+          ? "border-transparent bg-deep text-white"
+          : "border-line bg-surface hover:border-brand/30 hover:shadow-[0_30px_60px_-35px_rgba(50,12,52,0.4)]"
       }`}
     >
       {big && (
-        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.45),transparent)]" />
+        <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(232,140,206,0.45),transparent)]" />
       )}
       <div className="relative flex items-center justify-between">
         <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${big ? "bg-white/10" : "bg-surface-3 text-fg"}`}>
@@ -136,7 +136,7 @@ export function ToolCard({ t, i, big = false }: { t: ToolMeta; i: number; big?: 
           </Tag>
         ))}
       </div>
-      <span className={`relative mt-auto inline-flex items-center gap-2 pt-8 text-[14.5px] font-medium ${big ? "text-cyan-300" : "text-brand"}`}>
+      <span className={`relative mt-auto inline-flex items-center gap-2 pt-8 text-[14.5px] font-medium ${big ? "text-glow" : "text-brand"}`}>
         Open tool <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
     </Link>

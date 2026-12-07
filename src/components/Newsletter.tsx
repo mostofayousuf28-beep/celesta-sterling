@@ -24,9 +24,9 @@ export function Newsletter() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Your email"
           aria-label="Your email"
-          className="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-[14.5px] text-white placeholder:text-white/40 outline-none focus:border-cyan-300/60"
+          className="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-[14.5px] text-white placeholder:text-white/40 outline-none focus:border-glow/60"
         />
-        <button type="submit" aria-label="Subscribe" className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-xl border border-white/15 bg-white/5 transition-colors hover:bg-white hover:text-[#12245a]">
+        <button type="submit" aria-label="Subscribe" className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-xl border border-white/15 bg-white/5 transition-colors hover:bg-white hover:text-deep">
           <ArrowUpRight />
         </button>
       </div>

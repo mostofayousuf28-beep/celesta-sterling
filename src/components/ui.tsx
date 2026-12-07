@@ -21,7 +21,7 @@ export function Label({ children, light = false, className = "" }: { children: R
         light ? "text-white/75" : "text-muted"
       } ${className}`}
     >
-      <span className={`h-1.5 w-1.5 rounded-full ${light ? "bg-cyan-300" : "bg-brand"}`} />
+      <span className={`h-1.5 w-1.5 rounded-full ${light ? "bg-glow" : "bg-brand"}`} />
       {children}
     </p>
   );
@@ -82,14 +82,14 @@ export function Btn({
   const ext = href.startsWith("http") || href.startsWith("mailto:");
   const styles: Record<BtnVariant, string> = {
     navy: "bg-accent text-on-accent hover:bg-accent-hover",
-    white: "bg-white text-[#12245a] hover:bg-white/90",
+    white: "bg-white text-deep hover:bg-white/90",
     glass: "border border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20",
     outline: "border border-line bg-surface text-fg hover:border-brand/40",
   };
   const tile: Record<BtnVariant, string> = {
-    navy: "bg-white text-[#12245a]",
-    white: "bg-[#12245a] text-white",
-    glass: "bg-white text-[#12245a]",
+    navy: "bg-white text-deep",
+    white: "bg-deep text-white",
+    glass: "bg-white text-deep",
     outline: "bg-accent text-on-accent",
   };
   const cls = `group inline-flex items-center gap-3 rounded-full py-1.5 pl-5 text-[14.5px] font-medium transition-colors ${
@@ -214,9 +214,9 @@ export function Avatars({ caption, sub, light = false }: { caption: string; sub?
           <span
             key={x}
             className={`inline-flex h-9 w-9 items-center justify-center rounded-full border-2 text-[10.5px] font-semibold text-white ${
-              light ? "border-[#1a3170]" : "border-bg"
+              light ? "border-deep-2" : "border-bg"
             }`}
-            style={{ background: ["#1d5bff", "#0ea5e9", "#13265e"][i] }}
+            style={{ background: ["#993b86", "#c776b5", "#531f55"][i] }}
           >
             {x}
           </span>

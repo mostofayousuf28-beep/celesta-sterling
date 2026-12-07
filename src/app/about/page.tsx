@@ -63,7 +63,7 @@ export default function AboutPage() {
             <Item>
               <div className="relative h-full min-h-[300px] overflow-hidden rounded-[22px] text-white">
                 <Ph label={media.about1.brief} src={media.about1.src} tone="navy" variant={1} className="absolute inset-0" showLabel={false} />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b1a47]/90 via-[#0b1a47]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/30 to-transparent" />
                 <div className="relative flex h-full flex-col justify-end p-7">
                   <p className="font-display text-[22px] tracking-[-0.02em]">Practical insight</p>
                   <p className="mt-2 text-[14.5px] leading-relaxed text-white/75">Commercial perspective and hands-on support to solve challenges and unlock new opportunities.</p>
@@ -94,8 +94,8 @@ export default function AboutPage() {
 
       {/* Principles */}
       <section className="px-2.5 sm:px-3">
-        <div className="relative overflow-hidden rounded-[24px] bg-[#12245a] py-20 text-white sm:rounded-[28px] sm:py-28 dark:bg-[#0a1638]">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[400px] bg-[radial-gradient(60%_80%_at_50%_0%,rgba(29,91,255,0.4),transparent)]" />
+        <div className="relative overflow-hidden rounded-[24px] bg-deep py-20 text-white sm:rounded-[28px] sm:py-28">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[400px] bg-[radial-gradient(60%_80%_at_50%_0%,rgba(153,59,134,0.4),transparent)]" />
           <Container className="relative">
             <div className="mx-auto max-w-[600px] text-center">
               <FadeUp>
@@ -243,7 +243,7 @@ function Feature({ icon, title, body }: { icon: string; title: string; body: str
 function Value({ icon, title, body }: { icon: string; title: string; body: string }) {
   return (
     <div className="h-full rounded-[22px] border border-white/10 bg-white/[0.06] p-6 transition-colors hover:bg-white/[0.1]">
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-cyan-300">
+      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-glow">
         <Icon name={icon} className="h-[18px] w-[18px]" />
       </span>
       <p className="mt-10 font-display text-[21px] tracking-[-0.02em]">{title}</p>

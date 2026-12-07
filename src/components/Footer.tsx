@@ -17,7 +17,7 @@ const pages = [
 
 export function Footer() {
   return (
-    <footer className="mt-3 bg-[#12245a] text-white dark:bg-[#081331]">
+    <footer className="mt-3 bg-deep text-white">
       <div className="mx-auto max-w-[1240px] border-x border-white/8 px-6 pt-16 sm:px-10">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr_0.8fr_0.7fr]">
           <div>
@@ -90,11 +90,11 @@ function FooterCol({ title, items }: { title: string; items: { label: string; hr
         {items.map((it) => (
           <li key={it.label}>
             {it.href.startsWith("http") || it.href.startsWith("mailto:") ? (
-              <a href={it.href} target={it.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="text-[15px] text-white/90 transition-colors hover:text-cyan-300">
+              <a href={it.href} target={it.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="text-[15px] text-white/90 transition-colors hover:text-glow">
                 {it.label}
               </a>
             ) : (
-              <Link href={it.href} className="text-[15px] text-white/90 transition-colors hover:text-cyan-300">
+              <Link href={it.href} className="text-[15px] text-white/90 transition-colors hover:text-glow">
                 {it.label}
               </Link>
             )}

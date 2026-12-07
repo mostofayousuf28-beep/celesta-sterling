@@ -60,14 +60,14 @@ export default function InsightsPage() {
               </Item>
             ))}
             <Item>
-              <div className="relative flex h-full min-h-[380px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#12245a] p-7 text-white dark:bg-[#0f2160]">
-                <div className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.45),transparent)]" />
+              <div className="relative flex h-full min-h-[380px] flex-col justify-between overflow-hidden rounded-[20px] bg-deep p-7 text-white">
+                <div className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full bg-[radial-gradient(closest-side,rgba(232,140,206,0.45),transparent)]" />
                 <p className="relative text-[12px] tracking-[0.14em] text-white/60 uppercase">Monthly letter</p>
                 <div className="relative">
                   <p className="font-display text-[28px] leading-[1.1] tracking-[-0.03em]">One useful idea on growth and capital, every month.</p>
                   <a
                     href={`mailto:${site.email}?subject=${encodeURIComponent("Newsletter signup")}`}
-                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14.5px] font-medium text-[#12245a]"
+                    className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14.5px] font-medium text-deep"
                   >
                     Subscribe <ArrowUpRight className="h-4 w-4" />
                   </a>

@@ -28,8 +28,8 @@ export function Industries() {
   return (
     <div ref={ref} className="relative px-2.5 sm:px-3" style={{ height: `${industries.length * 42 + 60}vh` }}>
       <div className="sticky top-0 flex h-screen items-center py-3">
-        <div className="relative flex h-full w-full items-center overflow-hidden rounded-[24px] bg-[#12245a] text-white sm:rounded-[28px] dark:bg-[#0a1638]">
-          <div className="pointer-events-none absolute -bottom-40 -left-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(29,91,255,0.45),transparent)]" />
+        <div className="relative flex h-full w-full items-center overflow-hidden rounded-[24px] bg-deep text-white sm:rounded-[28px]">
+          <div className="pointer-events-none absolute -bottom-40 -left-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(153,59,134,0.45),transparent)]" />
           <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-6 px-5 py-8 sm:px-10 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div className="relative aspect-[16/9] overflow-hidden rounded-[20px] sm:aspect-[4/3] lg:aspect-[4/5]">
               <AnimatePresence mode="popLayout" initial={false}>

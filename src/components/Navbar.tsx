@@ -28,7 +28,7 @@ export function Navbar() {
       <div
         className={`mx-auto flex items-center justify-between gap-4 rounded-[18px] text-white transition-all duration-500 ${
           scrolled
-            ? "max-w-[1120px] bg-[#0d1d4d]/85 px-3 py-2 shadow-[0_18px_50px_-20px_rgba(5,15,50,0.6)] backdrop-blur-xl sm:px-4"
+            ? "max-w-[1120px] bg-deep/85 px-3 py-2 shadow-[0_18px_50px_-20px_rgba(30,8,32,0.6)] backdrop-blur-xl sm:px-4"
             : "max-w-[1400px] bg-transparent px-3 py-2.5 sm:px-6"
         }`}
       >
@@ -45,7 +45,7 @@ export function Navbar() {
                 key={l.href}
                 href={l.href}
                 className={`relative rounded-full px-4 py-1.5 text-[13.5px] transition-colors ${
-                  active ? "text-[#0d1d4d]" : "text-white/85 hover:text-white"
+                  active ? "text-deep" : "text-white/85 hover:text-white"
                 }`}
               >
                 {active && (
@@ -65,7 +65,7 @@ export function Navbar() {
           <ThemeToggle className="h-9 w-9 rounded-full border border-white/20 bg-white/10 text-white hover:bg-white/20" />
           <Link
             href="/contact"
-            className="hidden rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[13.5px] backdrop-blur-md transition-colors hover:bg-white hover:text-[#0d1d4d] sm:inline-flex"
+            className="hidden rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[13.5px] backdrop-blur-md transition-colors hover:bg-white hover:text-deep sm:inline-flex"
           >
             Get in touch
           </Link>
@@ -91,7 +91,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-2 max-w-[1120px] overflow-hidden rounded-[22px] bg-[#0d1d4d] p-3 text-white shadow-2xl lg:hidden"
+            className="mx-auto mt-2 max-w-[1120px] overflow-hidden rounded-[22px] bg-deep p-3 text-white shadow-2xl lg:hidden"
           >
             {[...nav, { label: "Contact", href: "/contact" }].map((l, i) => (
               <motion.div key={l.href} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i }}>
@@ -101,7 +101,7 @@ export function Navbar() {
                 </Link>
               </motion.div>
             ))}
-            <a href={site.calendly} target="_blank" rel="noreferrer" className="mt-2 flex justify-center rounded-xl bg-white py-3.5 text-[15px] font-medium text-[#0d1d4d]">
+            <a href={site.calendly} target="_blank" rel="noreferrer" className="mt-2 flex justify-center rounded-xl bg-white py-3.5 text-[15px] font-medium text-deep">
               Book a free consultation
             </a>
           </motion.div>

@@ -112,8 +112,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       {/* Offerings */}
       <section className="px-2.5 sm:px-3">
-        <div className="relative overflow-hidden rounded-[24px] bg-[#12245a] py-20 text-white sm:rounded-[28px] sm:py-28 dark:bg-[#0a1638]">
-          <div className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(29,91,255,0.45),transparent)]" />
+        <div className="relative overflow-hidden rounded-[24px] bg-deep py-20 text-white sm:rounded-[28px] sm:py-28">
+          <div className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(153,59,134,0.45),transparent)]" />
           <Container className="relative">
             <div className="grid gap-6 lg:grid-cols-[1fr_380px] lg:items-end">
               <div>
@@ -135,7 +135,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <Item key={o.title}>
                   <div className="group h-full rounded-[22px] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm transition-colors hover:bg-white/[0.1] sm:p-8">
                     <div className="flex items-center justify-between">
-                      <span className="font-display text-[14px] text-cyan-300 tnum">0{i + 1}</span>
+                      <span className="font-display text-[14px] text-glow tnum">0{i + 1}</span>
                       <span className="h-px flex-1 mx-4 bg-white/10" />
                       <span className="text-[12px] tracking-[0.12em] text-white/50 uppercase">{o.points.length} parts</span>
                     </div>
@@ -144,7 +144,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                     <ul className="mt-6 grid gap-2.5">
                       {o.points.map((p) => (
                         <li key={p} className="flex items-start gap-3 text-[14.5px] text-white/90">
-                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[#12245a]">
+                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-deep">
                             <Check className="h-3 w-3" />
                           </span>
                           {p}

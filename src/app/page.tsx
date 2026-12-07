@@ -6,7 +6,8 @@ import { CtaSection } from "@/components/Cta";
 import { FaqSection } from "@/components/Faq";
 import { Icon } from "@/components/Icon";
 import { Industries } from "@/components/Industries";
-import { DrawLine, Drift, FadeUp, Item, Lines, MountUp, StackList, Stagger, Unveil } from "@/components/motion";
+import { Carousel } from "@/components/Carousel";
+import { DrawLine, FadeUp, Item, Lines, MountUp, StackList, Stagger, Unveil } from "@/components/motion";
 import { ArrowUpRight, Avatars, Btn, Check, Container, Cross, H2, Label, Ph } from "@/components/ui";
 import { caseStudies } from "@/content/caseStudies";
 import { clients, homeFaqs, stats, testimonials } from "@/content/company";
@@ -45,7 +46,7 @@ function Hero() {
         <div className="relative mx-auto flex min-h-[inherit] max-w-[1240px] flex-col justify-end px-6 pt-32 pb-10 sm:px-10 sm:pb-14">
           <MountUp delay={0.05}>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[12.5px] backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
+              <span className="h-1.5 w-1.5 rounded-full bg-glow" />
               Strategy &amp; advisory · Dhaka, Bangladesh
             </span>
           </MountUp>
@@ -82,7 +83,7 @@ function Hero() {
                       {tipsoi.headline.value} raised through Accelerating Asia
                     </p>
                   </div>
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#12245a] transition-transform duration-300 group-hover:rotate-45">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-deep transition-transform duration-300 group-hover:rotate-45">
                     <ArrowUpRight />
                   </span>
                 </div>
@@ -184,8 +185,8 @@ function Intro() {
 function Expertise() {
   return (
     <section className="px-2.5 sm:px-3">
-      <div className="relative rounded-[24px] bg-[#12245a] pt-20 pb-14 sm:rounded-[28px] sm:pt-28 sm:pb-20 dark:bg-[#0a1638]">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(60%_80%_at_50%_0%,rgba(29,91,255,0.4),transparent)]" />
+      <div className="relative rounded-[24px] bg-deep pt-20 pb-14 sm:rounded-[28px] sm:pt-28 sm:pb-20">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(60%_80%_at_50%_0%,rgba(153,59,134,0.4),transparent)]" />
         <Container className="relative">
           <div className="mx-auto max-w-[680px] text-center">
             <FadeUp>
@@ -323,55 +324,43 @@ function Process() {
   );
 }
 
-/* ───────────────── 9. Trusted by leaders ───────────────── */
+/* ───────────────── 9. Trusted by leaders (manual endless slider) ───────────────── */
 function Trusted() {
   const [t1, t2] = testimonials;
   const [tipsoi, fitmate, lazychat] = caseStudies;
-  const cols = [
-    [
-      <Quote key="q1" t={t1} navy />,
-      <StatCard key="s1" big="4.9" label="Google rating" sub="From the founders and teams we work with" />,
-    ],
-    [
-      <Result key="r1" client={tipsoi.client} href={`/case-studies/${tipsoi.slug}`} text="Accepted into the Accelerating Asia cohort and secured $100,000 in investment." />,
-      <StatCard key="s2" big="$350K+" label="Raised by our clients" sub="Across angel, accelerator and institutional rounds" navy />,
-      <Result key="r3" client={fitmate.client} href={`/case-studies/${fitmate.slug}`} text="Rebuilt its investor story after a full pivot and raised an institutional round." />,
-    ],
-    [
-      <Result key="r2" client={lazychat.client} href={`/case-studies/${lazychat.slug}`} text="Closed $50,000 from a US-based angel and completed US incorporation." />,
-      <Quote key="q2" t={t2} />,
-    ],
+  const cards = [
+    <Quote key="q1" t={t1} deep />,
+    <Result key="r1" client={tipsoi.client} metric="$100K" href={`/case-studies/${tipsoi.slug}`} text="Accepted into the Accelerating Asia cohort and secured $100,000 in investment." />,
+    <StatCard key="s1" big="4.9" label="Google rating" sub="From the founders and teams we work with" />,
+    <Quote key="q2" t={t2} />,
+    <Result key="r2" client={lazychat.client} metric="$50K" href={`/case-studies/${lazychat.slug}`} text="Closed $50,000 from a US-based angel and completed US incorporation." />,
+    <StatCard key="s2" big="$350K+" label="Raised by our clients" sub="Across angel, accelerator and institutional rounds" deep />,
+    <Result key="r3" client={fitmate.client} metric="2×" href={`/case-studies/${fitmate.slug}`} text="Rebuilt its investor story after a full pivot and raised an institutional round." />,
   ];
   return (
     <section className="py-24 sm:py-32">
       <Container>
-        <div className="mx-auto max-w-[620px] text-center">
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <div className="max-w-[620px]">
+            <FadeUp>
+              <Label>Testimonials</Label>
+            </FadeUp>
+            <H2 className="mt-5">
+              <Lines lines={["Trusted by founders", "building what's next"]} />
+            </H2>
+            <FadeUp delay={0.15}>
+              <p className="mt-5 max-w-[460px] text-[16px] leading-relaxed text-muted">
+                What changes when a business gets clear direction, in the words and numbers of the people we work with.
+              </p>
+            </FadeUp>
+          </div>
           <FadeUp>
-            <Label>Testimonials</Label>
-          </FadeUp>
-          <H2 className="mt-5">
-            <Lines lines={["Trusted by founders", "building what's next"]} />
-          </H2>
-          <FadeUp delay={0.15}>
-            <p className="mx-auto mt-5 max-w-[460px] text-[16px] leading-relaxed text-muted">
-              What changes when a business gets clear direction, in the words and numbers of the people we work with.
-            </p>
-            <div className="mt-7 flex justify-center">
-              <Btn href={site.calendly}>Book a consultation</Btn>
-            </div>
+            <Btn href={site.calendly}>Book a consultation</Btn>
           </FadeUp>
         </div>
-        <div className="mt-16 grid gap-5 md:grid-cols-3">
-          {cols.map((col, ci) => (
-            <Drift key={ci} speed={[40, -50, 70][ci]} className={`flex flex-col gap-5 ${ci === 1 ? "md:mt-20" : ""}`}>
-              {col.map((c, i) => (
-                <FadeUp key={i} delay={0.08 * i}>
-                  {c}
-                </FadeUp>
-              ))}
-            </Drift>
-          ))}
-        </div>
+        <FadeUp delay={0.1} className="mt-14">
+          <Carousel items={cards} label="Testimonials and results" />
+        </FadeUp>
       </Container>
     </section>
   );
@@ -379,7 +368,7 @@ function Trusted() {
 
 function Stars({ light = false }: { light?: boolean }) {
   return (
-    <div className={`flex gap-0.5 ${light ? "text-cyan-300" : "text-brand"}`}>
+    <div className={`flex gap-0.5 ${light ? "text-glow" : "text-brand"}`}>
       {[0, 1, 2, 3, 4].map((i) => (
         <svg key={i} className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z" />
@@ -389,12 +378,13 @@ function Stars({ light = false }: { light?: boolean }) {
   );
 }
 
-function Quote({ t, navy = false }: { t: { quote: string; name: string; role: string; company: string }; navy?: boolean }) {
+function Quote({ t, deep = false }: { t: { quote: string; name: string; role: string; company: string }; deep?: boolean }) {
+  const navy = deep;
   return (
-    <figure className={`rounded-[22px] p-6 sm:p-7 ${navy ? "bg-[#12245a] text-white dark:bg-[#0f2160]" : "border border-line bg-surface"}`}>
+    <figure className={`flex min-h-[340px] flex-col rounded-[22px] p-6 sm:p-8 ${navy ? "bg-deep text-white" : "border border-line bg-surface"}`}>
       <Stars light={navy} />
-      <blockquote className={`mt-5 font-display text-[19px] leading-[1.35] tracking-[-0.015em] ${navy ? "" : "text-fg"}`}>“{t.quote}”</blockquote>
-      <figcaption className="mt-7 flex items-center gap-3">
+      <blockquote className={`mt-6 font-display text-[21px] leading-[1.35] tracking-[-0.015em] ${navy ? "" : "text-fg"}`}>“{t.quote}”</blockquote>
+      <figcaption className="mt-auto flex items-center gap-3 pt-8">
         <span className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-[12px] font-semibold ${navy ? "bg-white/15" : "bg-surface-3 text-fg"}`}>
           {t.name
             .split(" ")
@@ -413,25 +403,28 @@ function Quote({ t, navy = false }: { t: { quote: string; name: string; role: st
   );
 }
 
-function StatCard({ big, label, sub, navy = false }: { big: string; label: string; sub: string; navy?: boolean }) {
+function StatCard({ big, label, sub, deep = false }: { big: string; label: string; sub: string; deep?: boolean }) {
+  const navy = deep;
   return (
-    <div className={`rounded-[22px] p-6 sm:p-7 ${navy ? "bg-gradient-to-br from-[#1d5bff] to-[#12245a] text-white" : "border border-line bg-surface"}`}>
-      <p className="font-display text-[56px] leading-none font-medium tracking-[-0.05em]">{big}</p>
+    <div className={`relative flex min-h-[340px] flex-col overflow-hidden rounded-[22px] p-6 sm:p-8 ${navy ? "bg-gradient-to-br from-brand to-deep text-white" : "border border-line bg-surface"}`}>
+      <p className="text-[12px] tracking-[0.14em] uppercase opacity-60">In numbers</p>
+      <p className="mt-auto font-display text-[72px] leading-none font-medium tracking-[-0.05em]">{big}</p>
       <p className="mt-6 text-[15px] font-medium">{label}</p>
       <p className={`mt-1 text-[14px] ${navy ? "text-white/70" : "text-muted"}`}>{sub}</p>
     </div>
   );
 }
 
-function Result({ client, text, href }: { client: string; text: string; href: string }) {
+function Result({ client, text, href, metric }: { client: string; text: string; href: string; metric: string }) {
   return (
-    <Link href={href} className="group block rounded-[22px] border border-line bg-surface p-6 transition-colors hover:border-brand/30 sm:p-7">
+    <Link href={href} className="group flex min-h-[340px] flex-col rounded-[22px] border border-line bg-surface p-6 transition-colors hover:border-brand/30 sm:p-8">
       <div className="flex items-center justify-between">
         <span className="font-display text-[18px] font-medium tracking-[-0.02em]">{client}</span>
-        <span className="text-[12px] tracking-[0.12em] text-muted uppercase">Result</span>
+        <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11.5px] tracking-[0.1em] text-brand uppercase">Result</span>
       </div>
+      <p className="mt-8 font-display text-[44px] leading-none font-medium tracking-[-0.045em] text-brand">{metric}</p>
       <p className="mt-4 text-[16px] leading-relaxed text-muted">{text}</p>
-      <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-brand">
+      <span className="mt-auto inline-flex pt-6 items-center gap-1.5 text-[14px] font-medium text-brand">
         Read the case <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
     </Link>
@@ -477,14 +470,14 @@ function WhyCelesta() {
               </div>
             </FadeUp>
             <FadeUp delay={0.12}>
-              <div className="relative h-full overflow-hidden rounded-[22px] bg-[#12245a] p-6 text-white sm:p-8 dark:bg-[#0f2160]">
-                <div className="pointer-events-none absolute -top-28 -right-28 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.4),transparent)]" />
+              <div className="relative h-full overflow-hidden rounded-[22px] bg-deep p-6 text-white sm:p-8">
+                <div className="pointer-events-none absolute -top-28 -right-28 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,rgba(232,140,206,0.4),transparent)]" />
                 <p className="relative font-display text-[22px] tracking-[-0.02em]">With Celesta</p>
                 <p className="relative mt-1 text-[14px] text-white/65">A partner from first question to final number.</p>
                 <ul className="relative mt-7 grid gap-3">
                   {rows.map(([, b]) => (
                     <li key={b} className="flex items-start gap-3 border-t border-white/12 pt-3 text-[15px]">
-                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[#12245a]">
+                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-deep">
                         <Check className="h-3 w-3" />
                       </span>
                       {b}

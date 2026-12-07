@@ -93,12 +93,12 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
                   Book a call
                 </Btn>
               </div>
-              <Link href={`/tools/${tool.slug}`} className="group rounded-[20px] bg-[#12245a] p-6 text-white dark:bg-[#0f2160]">
+              <Link href={`/tools/${tool.slug}`} className="group rounded-[20px] bg-deep p-6 text-white">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
                   <Icon name={tool.icon} className="h-[18px] w-[18px]" />
                 </span>
                 <p className="mt-5 text-[12px] tracking-[0.14em] text-white/55 uppercase">Free tool</p>
-                <p className="mt-1 font-display text-[20px] tracking-[-0.02em] group-hover:text-cyan-300">{tool.name}</p>
+                <p className="mt-1 font-display text-[20px] tracking-[-0.02em] group-hover:text-glow">{tool.name}</p>
                 <p className="mt-1.5 text-[14px] text-white/70">{tool.short}</p>
               </Link>
             </aside>

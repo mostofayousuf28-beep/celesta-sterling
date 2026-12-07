@@ -53,7 +53,7 @@ export default function ContactPage() {
             <FadeUp>
               <div className="relative h-full min-h-[460px] overflow-hidden rounded-[24px] text-white">
                 <Ph label={media.contact.brief} src={media.contact.src} tone="navy" variant={2} className="absolute inset-0" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b1a47]/95 via-[#0b1a47]/35 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-deep/95 via-deep/35 to-transparent" />
                 <div className="relative flex h-full flex-col justify-end p-7 sm:p-10">
                   <Label light>Reach out</Label>
                   <h2 className="mt-4 text-[38px] leading-[1.02] font-medium tracking-[-0.04em] sm:text-[48px]">

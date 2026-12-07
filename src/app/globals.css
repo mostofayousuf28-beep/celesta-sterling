@@ -4,38 +4,40 @@
 
 /* ---------- Celesta × Sterling tokens ---------- */
 :root {
-  --bg: #eef4fb;
+  --bg: #f8f3f7;
   --surface: #ffffff;
-  --surface-2: #f4f8fd;
-  --surface-3: #e2ebf7;
-  --line: rgba(19, 38, 94, 0.1);
-  --fg: #0f1f4d;
-  --muted: #5a6a8c;
-  --accent: #13265e;
-  --accent-hover: #1c3a8f;
-  --accent-soft: rgba(29, 91, 255, 0.08);
+  --surface-2: #fcf8fb;
+  --surface-3: #f0e5ef;
+  --line: rgba(83, 31, 85, 0.11);
+  --fg: #241025;
+  --muted: #6e5a6d;
+  --accent: #531f55;
+  --accent-hover: #6e2a72;
+  --accent-soft: rgba(153, 59, 134, 0.09);
   --on-accent: #ffffff;
-  --brand: #1d5bff;
-  --navy: #12245a;
-  --navy-2: #1a3170;
+  --brand: #993b86;
+  --deep: #3d1540;
+  --deep-2: #5a2160;
+  --glow: #f0a9dd;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --bg: #050b1e;
-  --surface: #0b1530;
-  --surface-2: #0f1c3d;
-  --surface-3: #16264f;
-  --line: rgba(255, 255, 255, 0.09);
-  --fg: #eef3ff;
-  --muted: #98a7c8;
-  --accent: #2f6bff;
-  --accent-hover: #4a80ff;
-  --accent-soft: rgba(47, 107, 255, 0.14);
+  --bg: #0b070c;
+  --surface: #150e16;
+  --surface-2: #1b121d;
+  --surface-3: #251827;
+  --line: rgba(255, 255, 255, 0.08);
+  --fg: #fbf6fb;
+  --muted: #b9a8b8;
+  --accent: #a8459a;
+  --accent-hover: #b955ab;
+  --accent-soft: rgba(176, 77, 156, 0.16);
   --on-accent: #ffffff;
-  --brand: #4a80ff;
-  --navy: #0a1638;
-  --navy-2: #102151;
+  --brand: #d67bc4;
+  --deep: #1f0b22;
+  --deep-2: #2e1233;
+  --glow: #f0a9dd;
   color-scheme: dark;
 }
 
@@ -52,8 +54,9 @@
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-brand: var(--brand);
-  --color-navy: var(--navy);
-  --color-navy-2: var(--navy-2);
+  --color-deep: var(--deep);
+  --color-deep-2: var(--deep-2);
+  --color-glow: var(--glow);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Golos Text", "Inter", ui-sans-serif, system-ui, sans-serif;
 }
@@ -76,7 +79,7 @@ h1, h2, h3, h4, .display {
   font-variant-numeric: tabular-nums;
 }
 ::selection {
-  background: #1d5bff;
+  background: #993b86;
   color: #fff;
 }
 
@@ -85,7 +88,7 @@ h1, h2, h3, h4, .display {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: linear-gradient(180deg, #0b5cff 0%, #0749e0 26%, #05319b 55%, #031a55 78%, #010818 100%);
+  background: linear-gradient(180deg, #c45aab 0%, #9d3d8c 24%, #6c2369 50%, #35103b 76%, #0d040f 100%);
 }
 .liquid__blob,
 .liquid__beam,
@@ -99,7 +102,7 @@ h1, h2, h3, h4, .display {
   right: -12%;
   top: -35%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(34, 230, 255, 0.95), rgba(14, 170, 255, 0.55) 45%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(255, 190, 236, 0.95), rgba(232, 120, 205, 0.55) 45%, transparent 72%);
   filter: blur(40px);
   animation: liquid-drift 16s ease-in-out infinite alternate;
 }
@@ -108,7 +111,7 @@ h1, h2, h3, h4, .display {
   height: 70%;
   left: -15%;
   top: -30%;
-  background: radial-gradient(closest-side, rgba(80, 130, 255, 0.85), rgba(40, 90, 255, 0.4) 50%, transparent 75%);
+  background: radial-gradient(closest-side, rgba(176, 92, 214, 0.85), rgba(120, 52, 168, 0.4) 50%, transparent 75%);
   animation-duration: 21s;
   animation-direction: alternate-reverse;
 }
@@ -117,7 +120,7 @@ h1, h2, h3, h4, .display {
   height: 22%;
   left: -30%;
   top: 4%;
-  background: linear-gradient(180deg, transparent, rgba(160, 245, 255, 0.55) 40%, rgba(255, 255, 255, 0.85) 50%, rgba(160, 245, 255, 0.5) 60%, transparent);
+  background: linear-gradient(180deg, transparent, rgba(255, 210, 242, 0.55) 40%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 210, 242, 0.5) 60%, transparent);
   transform: rotate(-24deg);
   filter: blur(14px);
   mix-blend-mode: screen;
@@ -128,7 +131,7 @@ h1, h2, h3, h4, .display {
   height: 14%;
   left: -20%;
   top: 22%;
-  background: linear-gradient(180deg, transparent, rgba(110, 200, 255, 0.45) 50%, transparent);
+  background: linear-gradient(180deg, transparent, rgba(245, 170, 225, 0.45) 50%, transparent);
   transform: rotate(-28deg);
   filter: blur(22px);
   mix-blend-mode: screen;
@@ -137,7 +140,7 @@ h1, h2, h3, h4, .display {
 .liquid__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 35%, rgba(1, 8, 26, 0.55) 75%, rgba(1, 6, 20, 0.92) 100%);
+  background: linear-gradient(180deg, transparent 35%, rgba(16, 4, 18, 0.55) 75%, rgba(12, 3, 14, 0.92) 100%);
 }
 .liquid__grain {
   position: absolute;
@@ -160,26 +163,26 @@ h1, h2, h3, h4, .display {
 .ph {
   overflow: hidden;
   background:
-    radial-gradient(120% 90% at 85% 0%, rgba(34, 211, 238, 0.35), transparent 55%),
-    radial-gradient(90% 80% at 0% 100%, rgba(29, 91, 255, 0.35), transparent 60%),
-    linear-gradient(160deg, #cfe0f7, #a9c4ec 55%, #7fa3dc);
+    radial-gradient(120% 90% at 85% 0%, rgba(245, 160, 220, 0.4), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgba(153, 59, 134, 0.3), transparent 60%),
+    linear-gradient(160deg, #f1dcec, #dcb5d6 55%, #c391bd);
 }
 .ph--navy {
   background:
-    radial-gradient(110% 80% at 90% 0%, rgba(34, 211, 238, 0.35), transparent 55%),
-    radial-gradient(90% 90% at 0% 100%, rgba(29, 91, 255, 0.45), transparent 60%),
-    linear-gradient(160deg, #1b3577, #0f2258 55%, #081540);
+    radial-gradient(110% 80% at 90% 0%, rgba(240, 150, 215, 0.32), transparent 55%),
+    radial-gradient(90% 90% at 0% 100%, rgba(153, 59, 134, 0.5), transparent 60%),
+    linear-gradient(160deg, #5c2262, #3d1540 55%, #220a26);
 }
 .ph--sky {
   background:
     radial-gradient(100% 90% at 20% 10%, rgba(255, 255, 255, 0.7), transparent 55%),
-    linear-gradient(160deg, #dcecff, #b6d4fb 60%, #8db9f5);
+    linear-gradient(160deg, #faeff7, #ecd3e7 60%, #dcb4d6);
 }
 [data-theme="dark"] .ph:not(.ph--navy) {
   background:
-    radial-gradient(120% 90% at 85% 0%, rgba(34, 211, 238, 0.22), transparent 55%),
-    radial-gradient(90% 80% at 0% 100%, rgba(29, 91, 255, 0.3), transparent 60%),
-    linear-gradient(160deg, #142757, #0e1d45 55%, #0a1536);
+    radial-gradient(120% 90% at 85% 0%, rgba(240, 150, 215, 0.2), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgba(153, 59, 134, 0.32), transparent 60%),
+    linear-gradient(160deg, #3a1a3d, #2a1230 55%, #1b0b1f);
 }
 .ph__grid {
   position: absolute;

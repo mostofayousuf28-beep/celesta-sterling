@@ -90,7 +90,7 @@ export function CtaForm({ glass = false, withCompany = false }: { glass?: boolea
       </label>
       <button
         type="submit"
-        className="mt-1 w-full rounded-full bg-[#12245a] py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[#1c3a8f] dark:bg-accent dark:hover:bg-accent-hover"
+        className="mt-1 w-full rounded-full bg-deep py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-deep-2"
       >
         Send message
       </button>

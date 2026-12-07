@@ -53,12 +53,12 @@ export default function PricingPage() {
                 <Item key={m.name} className={f ? "lg:-my-4" : ""}>
                   <div
                     className={`relative flex h-full flex-col overflow-hidden rounded-[24px] p-7 sm:p-8 ${
-                      f ? "bg-[#12245a] text-white shadow-[0_40px_80px_-40px_rgba(10,30,90,0.7)] dark:bg-[#0f2160]" : "border border-line bg-surface"
+                      f ? "bg-deep text-white shadow-[0_40px_80px_-40px_rgba(50,12,52,0.7)]" : "border border-line bg-surface"
                     }`}
                   >
                     {f && (
                       <>
-                        <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.4),transparent)]" />
+                        <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(232,140,206,0.4),transparent)]" />
                         <span className="absolute top-7 right-7 rounded-full bg-white/15 px-3 py-1 text-[12px]">Most chosen</span>
                       </>
                     )}
@@ -75,7 +75,7 @@ export default function PricingPage() {
                     <ul className="relative grid gap-3">
                       {m.points.map((p) => (
                         <li key={p} className="flex items-start gap-3 text-[15px]">
-                          <Check className={`mt-0.5 h-4 w-4 shrink-0 ${f ? "text-cyan-300" : "text-brand"}`} />
+                          <Check className={`mt-0.5 h-4 w-4 shrink-0 ${f ? "text-glow" : "text-brand"}`} />
                           <span className={f ? "text-white/90" : "text-fg"}>{p}</span>
                         </li>
                       ))}
@@ -86,11 +86,11 @@ export default function PricingPage() {
                         target={i === 0 ? "_blank" : undefined}
                         rel="noreferrer"
                         className={`group flex items-center justify-between rounded-full py-1.5 pr-1.5 pl-6 text-[15px] font-medium transition-colors ${
-                          f ? "bg-white text-[#12245a] hover:bg-white/90" : "bg-accent text-on-accent hover:bg-accent-hover"
+                          f ? "bg-white text-deep hover:bg-white/90" : "bg-accent text-on-accent hover:bg-accent-hover"
                         }`}
                       >
                         {m.cta}
-                        <span className={`inline-flex h-9 w-9 items-center justify-center rounded-full ${f ? "bg-[#12245a] text-white" : "bg-white text-[#12245a]"}`}>
+                        <span className={`inline-flex h-9 w-9 items-center justify-center rounded-full ${f ? "bg-deep text-white" : "bg-white text-deep"}`}>
                           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
                         </span>
                       </a>
