@@ -7,44 +7,44 @@
 export type Media = { brief: string; src?: string };
 
 export const media = {
-  heroCard: { brief: "Founders celebrating a closed round, laptop and coffee" } as Media,
-  approach: { brief: "Consultant and founder working through a financial model at a desk" } as Media,
-  aboutValues: { brief: "Hands arranging strategy cards on a table" } as Media,
-  contact: { brief: "Portrait: Radin Ahmed in the Gulshan office" } as Media,
+  heroCard: { brief: "A brass key upright on a stone plinth, amber glow behind" } as Media,
+  approach: { brief: "A compass resting on a blank folded map" } as Media,
+  aboutValues: { brief: "Four smooth stones in a row, each a different shade" } as Media,
+  contact: { brief: "An open door in a plain wall, warm light spilling through" } as Media,
 
   services: {
-    "startups-ventures": { brief: "Founder pitching to investors, deck on screen" },
-    "small-medium-businesses": { brief: "SME owner reviewing operations on a tablet in a workshop" },
-    "enterprises-corporations": { brief: "Leadership team around a live data dashboard" },
-    "government-development-organizations": { brief: "Field researcher with a tablet in a Bangladeshi town" },
+    "startups-ventures": { brief: "A paper plane lifting off a stack of blank pages" },
+    "small-medium-businesses": { brief: "Interlocking brass gears, one softly glowing" },
+    "enterprises-corporations": { brief: "A glass prism splitting a beam of light" },
+    "government-development-organizations": { brief: "River-delta map with glowing points joined by fine lines" },
   } as Record<string, Media>,
 
   cases: {
-    "tipsoi-vision-to-100k-backing": { brief: "Biometric attendance device in a modern office" },
-    "fitmate-second-wind": { brief: "Members training in a bright Dhaka gym" },
-    "lazychat-concept-to-capital": { brief: "Online seller answering chats on a phone" },
+    "tipsoi-vision-to-100k-backing": { brief: "A fingerprint drawn in light on frosted glass" },
+    "fitmate-second-wind": { brief: "A single kettlebell under a skylight beam" },
+    "lazychat-concept-to-capital": { brief: "Paper speech bubbles floating above an open parcel" },
   } as Record<string, Media>,
 
   caseExtras: {
-    "tipsoi-vision-to-100k-backing": [{ brief: "Tipsoi: team working session" }, { brief: "Tipsoi: product in use" }],
-    "fitmate-second-wind": [{ brief: "FitMate: team working session" }, { brief: "FitMate: product in use" }],
-    "lazychat-concept-to-capital": [{ brief: "LazyChat: team working session" }, { brief: "LazyChat: product in use" }],
+    "tipsoi-vision-to-100k-backing": [{ brief: "Sticky notes in a clean grid on a glass wall" }, { brief: "A minimal clock face with hands made of light" }],
+    "fitmate-second-wind": [{ brief: "A whiteboard arrow curving upward, marker resting" }, { brief: "A phone on a bench showing a check mark, towel beside" }],
+    "lazychat-concept-to-capital": [{ brief: "A single spotlight on an empty stage" }, { brief: "A phone resting on kraft parcels, chat-bubble glow" }],
   } as Record<string, Media[]>,
 
   posts: {
-    "pitch-deck-design-investors-read": { brief: "Pitch deck slides spread on a table" },
-    "startup-fundraising-checklist": { brief: "Founder ticking a checklist beside a laptop" },
-    "runway-burn-rate-explained": { brief: "Hourglass beside a cash-flow chart" },
+    "pitch-deck-design-investors-read": { brief: "Blank cards fanned like a deck, one card lit" },
+    "startup-fundraising-checklist": { brief: "A paper checklist with three ticks and a pencil" },
+    "runway-burn-rate-explained": { brief: "An hourglass with sand running, plum light" },
   } as Record<string, Media>,
 
   industries: [
-    { brief: "Developer team in a SaaS office" },
-    { brief: "Mobile wallet payment at a tea stall" },
-    { brief: "Doctor consulting on a tablet" },
-    { brief: "Warehouse with parcels for social commerce" },
-    { brief: "Glass façade of a Dhaka commercial tower" },
-    { brief: "Factory floor with workers and machinery" },
-    { brief: "Community meeting for a development programme" },
+    { brief: "Translucent cubes stacked into a staircase" },
+    { brief: "A single coin balanced on its edge, long shadow" },
+    { brief: "A balanced stone cairn beside still water" },
+    { brief: "A neat stack of kraft parcels tied with string" },
+    { brief: "A white paper architectural model, long shadows" },
+    { brief: "A spool of thread on a vintage spindle" },
+    { brief: "Rice seedlings in a flooded paddy at dusk" },
   ] as Media[],
 
   team: {} as Record<string, Media>,
