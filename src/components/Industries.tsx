@@ -1,85 +1,97 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
 import { media } from "@/content/media";
-import { Label, Ph } from "./ui";
+import { FadeUp } from "./motion";
+import { Ph } from "./ui";
 
 export const industries = [
   { name: "Technology & SaaS", line: "Positioning, financial models and investor materials for B2B and AI products." },
-  { name: "Fintech", line: "Unit economics, compliance-aware planning and funding strategy." },
-  { name: "Health & Fitness", line: "Subscription models and growth plans for consumer health brands." },
+  { name: "Fintech", line: "Unit economics, compliance-aware planning and funding strategy for financial products." },
+  { name: "Health & Fitness", line: "Subscription models and growth plans for consumer health and fitness brands." },
   { name: "Commerce & Retail", line: "Operations, finance and expansion for social and retail commerce." },
-  { name: "Real Estate", line: "Feasibility studies, financial modelling and capital planning." },
-  { name: "Manufacturing", line: "Process design, cost control and managed finance operations." },
-  { name: "Development Sector", line: "Policy research, impact assessment and digital systems." },
+  { name: "Real Estate", line: "Feasibility studies, financial modelling and capital planning for property ventures." },
+  { name: "Manufacturing", line: "Process design, cost control and managed finance operations for producers." },
+  { name: "Development Sector", line: "Policy research, impact assessment and digital systems for public programmes." },
 ];
 
-/** Scroll-driven list: the panel pins, and each industry lights up in turn. */
+/** Sterling's "Who we work best with": hover a name to bring it forward and swap the picture. */
 export function Industries() {
-  const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    const i = Math.min(industries.length - 1, Math.max(0, Math.floor(v * industries.length)));
-    setActive(i);
-  });
+  const it = industries[active];
+  const m = media.industries[active];
 
   return (
-    <div ref={ref} className="relative px-2.5 sm:px-3" style={{ height: `${industries.length * 42 + 60}vh` }}>
-      <div className="sticky top-0 flex h-screen items-center py-3">
-        <div className="relative flex h-full w-full items-center overflow-hidden rounded-[24px] bg-deep text-white sm:rounded-[28px]">
-          <div className="pointer-events-none absolute -bottom-40 -left-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(153,59,134,0.45),transparent)]" />
-          <div className="relative mx-auto grid w-full max-w-[1240px] items-center gap-6 px-5 py-8 sm:px-10 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-[20px] sm:aspect-[4/3] lg:aspect-[4/5]">
-              <AnimatePresence mode="popLayout" initial={false}>
+    <section className="px-2.5 sm:px-3">
+      <div className="relative overflow-hidden rounded-[24px] bg-deep text-white sm:rounded-[28px]">
+        <div className="pointer-events-none absolute -bottom-40 -left-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(153,59,134,0.45),transparent)]" />
+        <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-12 sm:px-10 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <FadeUp>
+            <div className="relative aspect-square overflow-hidden rounded-[22px] sm:aspect-[5/4] lg:aspect-square">
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={active}
                   className="absolute inset-0"
-                  initial={{ opacity: 0, scale: 1.08, filter: "blur(8px)" }}
-                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, scale: 1.06 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <Ph label={media.industries[active].brief} src={media.industries[active].src} tone={active % 2 ? "navy" : "blue"} variant={active} className="h-full w-full" />
+                  <Ph label={m.brief} src={m.src} tone={active % 2 ? "navy" : "blue"} variant={active} className="h-full w-full" showLabel={false} />
                 </motion.div>
               </AnimatePresence>
-              <div className="absolute right-4 bottom-4 rounded-full bg-black/30 px-3 py-1 font-display text-[13px] text-white backdrop-blur-md tnum">
-                {String(active + 1).padStart(2, "0")} / {String(industries.length).padStart(2, "0")}
-              </div>
+              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={active}
+                  className="absolute inset-x-0 bottom-0 p-6 sm:p-7"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.35 }}
+                >
+                  <p className="text-[13px] text-white/75">{it.name}</p>
+                  <p className="mt-1 max-w-[380px] text-[16px] leading-snug text-white">{it.line}</p>
+                </motion.div>
+              </AnimatePresence>
+              <span className="absolute top-4 left-4 inline-flex max-w-[80%] items-center rounded-full bg-black/25 px-2.5 py-1 text-[10.5px] text-white/85 backdrop-blur-md">
+                {m.brief}
+              </span>
             </div>
-            <div>
-              <Label light>Industries we serve</Label>
-              <ul className="mt-6">
-                {industries.map((it, i) => (
-                  <li key={it.name}>
-                    <motion.p
-                      animate={{ opacity: i === active ? 1 : 0.22, x: i === active ? 10 : 0 }}
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                      className="font-display text-[26px] leading-[1.2] font-medium tracking-[-0.035em] sm:text-[46px]"
+          </FadeUp>
+
+          <div>
+            <FadeUp>
+              <span className="inline-flex rounded-full bg-white/10 px-3.5 py-1.5 text-[11.5px] font-medium tracking-[0.14em] uppercase">
+                Who we work best with
+              </span>
+            </FadeUp>
+            <ul className="mt-8">
+              {industries.map((x, i) => (
+                <li key={x.name}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    onClick={() => setActive(i)}
+                    aria-pressed={i === active}
+                    className="block w-full cursor-default text-left"
+                  >
+                    <motion.span
+                      animate={{ opacity: i === active ? 1 : 0.22, x: i === active ? 8 : 0 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      className="block font-display text-[30px] leading-[1.22] font-medium tracking-[-0.035em] sm:text-[44px] lg:text-[52px]"
                     >
-                      {it.name}
-                    </motion.p>
-                    <AnimatePresence initial={false}>
-                      {i === active && (
-                        <motion.p
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.4 }}
-                          className="overflow-hidden pl-[10px] text-[14.5px] text-white/65"
-                        >
-                          <span className="block pt-1 pb-2">{it.line}</span>
-                        </motion.p>
-                      )}
-                    </AnimatePresence>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                      {x.name}
+                    </motion.span>
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,36 +1,53 @@
-import { CtaForm } from "./CtaForm";
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { site } from "@/lib/site";
 import { FadeUp, Lines } from "./motion";
-import { Avatars, Label, Ph } from "./ui";
 
+/** Closing call-to-action card on the dusk landscape. */
 export function CtaSection({
-  title = ["Let's build a", "clearer business"],
-  body = "Whether you're preparing to raise, untangling operations or planning the next stage of growth, our team will help you take the next step with confidence.",
+  title = [
+    "Your next big move starts",
+    <>
+      with a <span className="text-glow">conversation.</span>
+    </>,
+  ],
+  body = "Book a free 30-minute call. You'll leave with a clear next step, whether or not we work together.",
 }: {
-  title?: string[];
+  title?: ReactNode[];
   body?: string;
 }) {
   return (
     <section className="px-2.5 sm:px-3">
       <div className="relative isolate overflow-hidden rounded-[24px] text-white sm:rounded-[28px]">
-        <Ph label="Flow image: team in a glass-walled Dhaka office, soft blue haze" tone="navy" className="absolute inset-0" showLabel={false} variant={3} />
-        <div className="absolute inset-0 bg-gradient-to-r from-deep/90 via-deep-2/70 to-brand/40" />
-        <div className="relative mx-auto grid max-w-[1240px] gap-12 px-6 py-14 sm:px-10 sm:py-16 lg:grid-cols-[1fr_520px] lg:gap-16">
-          <div className="flex flex-col justify-between gap-12">
-            <div>
-              <Label light>Let&apos;s connect</Label>
-              <h2 className="mt-5 text-[40px] leading-[1.02] font-medium tracking-[-0.04em] sm:text-[58px]">
-                <Lines lines={title} />
-              </h2>
-              <FadeUp delay={0.2}>
-                <p className="mt-6 max-w-[440px] text-[15.5px] leading-relaxed text-white/75">{body}</p>
-              </FadeUp>
-            </div>
-            <Avatars light sub="Trusted by" caption="40+ founders & leadership teams" />
-          </div>
-          <FadeUp delay={0.15}>
-            <div className="rounded-[22px] border border-white/20 bg-white/12 p-5 backdrop-blur-xl sm:p-7">
-              <CtaForm glass />
-            </div>
+        <Image src="/images/hero-dusk.jpg" alt="" fill sizes="100vw" className="object-cover object-[60%_50%]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1a0a1c]/80 via-[#1a0a1c]/35 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#120613]/60 via-transparent to-transparent" />
+        <div className="relative mx-auto flex min-h-[460px] max-w-[1240px] flex-col justify-center px-6 py-20 sm:min-h-[520px] sm:px-14 sm:py-24">
+          <h2 className="max-w-[760px] text-[40px] leading-[1.04] font-medium tracking-[-0.04em] sm:text-[58px] lg:text-[66px]">
+            <Lines lines={title} />
+          </h2>
+          <FadeUp delay={0.2}>
+            <p className="mt-7 max-w-[560px] text-[16.5px] leading-relaxed text-white/75 sm:text-[18px]">{body}</p>
+          </FadeUp>
+          <FadeUp delay={0.3} className="mt-10 flex flex-wrap gap-3">
+            <a
+              href={site.calendly}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-3 rounded-2xl bg-white px-6 py-4 text-[15.5px] font-medium text-[#241025] transition-transform hover:-translate-y-0.5"
+            >
+              Book a free consultation
+              <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center rounded-2xl border border-white/30 px-6 py-4 text-[15.5px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/10"
+            >
+              Send a message
+            </Link>
           </FadeUp>
         </div>
       </div>

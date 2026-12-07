@@ -1,51 +1,31 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaSection } from "@/components/Cta";
-import { FaqSection } from "@/components/Faq";
-import { PageHero } from "@/components/Hero";
-import { Icon } from "@/components/Icon";
-import { FadeUp, Item, Stagger } from "@/components/motion";
-import { ArrowUpRight, Check, Container, H2, Label } from "@/components/ui";
-import { engagementModels, homeFaqs } from "@/content/company";
+import { Icon } from "./Icon";
+import { FadeUp, Item, Lines, Stagger } from "./motion";
+import { ArrowUpRight, Check, Container, H2, Label } from "./ui";
+import { engagementModels } from "@/content/company";
 import { site } from "@/lib/site";
-
-export const metadata: Metadata = {
-  title: "Pricing",
-  description: "Flexible ways to work with Celesta Advisory: a free consultation, scoped projects and ongoing advisory retainers.",
-};
 
 const icons = ["calendar", "rocket", "people"];
 
-const included = [
-  { t: "A named lead", b: "One senior advisor accountable from kickoff to hand-over." },
-  { t: "Fixed scope", b: "Deliverables, timeline and fee agreed in writing before we start." },
-  { t: "Working sessions", b: "Workshops with your team, not documents thrown over the wall." },
-  { t: "Confidentiality", b: "Your numbers and plans stay between us, NDA on request." },
-];
-
-const faqs = [
-  {
-    q: "How do you price a project?",
-    a: "After a free call we scope the work and send a fixed quote with deliverables and timeline. The fee depends on scope and complexity, and there are no surprises once we start.",
-  },
-  ...homeFaqs.filter((f) => /free|engagements|international/i.test(f.q)),
-  {
-    q: "Can we start small and expand later?",
-    a: "Yes. Many clients begin with a focused project, such as investor materials, and move to ongoing advisory or Virtual CFO support once they see how we work.",
-  },
-];
-
-export default function PricingPage() {
+/** Engagement models (formerly the Pricing page), shown on the home page. */
+export function PricingSection() {
   return (
-    <>
-      <PageHero
-        title={["Simple ways", "to work together"]}
-        lead="Flexible advisory support designed around your priorities, challenges and stage of growth."
-        crumbs={[{ label: "Pricing" }]}
-      />
-
-      <section className="py-16 sm:py-24">
-        <Container>
+    <section id="pricing" className="scroll-mt-24 pt-24 sm:pt-32">
+      <Container>
+        <div className="mx-auto max-w-[640px] text-center">
+          <FadeUp>
+            <Label>Ways to work together</Label>
+          </FadeUp>
+          <H2 className="mt-5">
+            <Lines lines={["Simple, flexible", "engagements"]} />
+          </H2>
+          <FadeUp delay={0.15}>
+            <p className="mx-auto mt-5 max-w-[480px] text-[16px] leading-relaxed text-muted">
+              Advisory support shaped around your priorities, challenges and stage of growth.
+            </p>
+          </FadeUp>
+        </div>
+        <div className="mt-14">
           <Stagger className="grid items-stretch gap-4 lg:grid-cols-3" gap={0.12}>
             {engagementModels.map((m, i) => {
               const f = !!m.featured;
@@ -112,35 +92,8 @@ export default function PricingPage() {
               </Link>
             </div>
           </FadeUp>
-        </Container>
-      </section>
-
-      <section className="pb-4">
-        <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <FadeUp>
-                <Label>In every engagement</Label>
-              </FadeUp>
-              <H2 className="mt-5">Whatever the size, the standard is the same.</H2>
-            </div>
-            <Stagger className="grid gap-3 sm:grid-cols-2" gap={0.08}>
-              {included.map((x, i) => (
-                <Item key={x.t}>
-                  <div className="h-full rounded-[20px] border border-line bg-surface p-6">
-                    <span className="font-display text-[14px] text-brand tnum">0{i + 1}</span>
-                    <p className="mt-4 font-display text-[20px] tracking-[-0.02em]">{x.t}</p>
-                    <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">{x.b}</p>
-                  </div>
-                </Item>
-              ))}
-            </Stagger>
-          </div>
-        </Container>
-      </section>
-
-      <FaqSection items={faqs} />
-      <CtaSection />
-    </>
+        </div>
+      </Container>
+    </section>
   );
 }

@@ -7,6 +7,7 @@ import { FaqSection } from "@/components/Faq";
 import { Icon } from "@/components/Icon";
 import { Industries } from "@/components/Industries";
 import { Carousel } from "@/components/Carousel";
+import { PricingSection } from "@/components/Pricing";
 import { DrawLine, FadeUp, Item, Lines, MountUp, StackList, Stagger, Unveil } from "@/components/motion";
 import { ArrowUpRight, Avatars, Btn, Check, Container, Cross, H2, Label, Ph } from "@/components/ui";
 import { caseStudies } from "@/content/caseStudies";
@@ -29,6 +30,7 @@ export default function Home() {
       <Industries />
       <Trusted />
       <WhyCelesta />
+      <PricingSection />
       <Insights />
       <FaqSection items={homeFaqs} />
       <CtaSection />

@@ -36,7 +36,7 @@ export function MountUp({ children, delay = 0, y = 24, className = "" }: { child
 }
 
 /** Each line of a heading rises out of a mask. */
-export function Lines({ lines, delay = 0, className = "", onMount = false }: { lines: string[]; delay?: number; className?: string; onMount?: boolean }) {
+export function Lines({ lines, delay = 0, className = "", onMount = false }: { lines: ReactNode[]; delay?: number; className?: string; onMount?: boolean }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -8% 0px" });
