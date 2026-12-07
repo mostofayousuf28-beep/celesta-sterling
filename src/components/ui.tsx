@@ -3,12 +3,12 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1200px] px-5 sm:px-8 ${className}`}>{children}</div>;
+  return <div className={`mx-auto w-full max-w-[1120px] px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
 export function Section({ children, className = "", id }: { children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={`py-20 sm:py-28 ${className}`}>
+    <section id={id} className={`py-16 sm:py-24 ${className}`}>
       <Container>{children}</Container>
     </section>
   );
@@ -30,7 +30,7 @@ export function Label({ children, light = false, className = "" }: { children: R
 export function H2({ children, className = "", light = false }: { children: ReactNode; className?: string; light?: boolean }) {
   return (
     <h2
-      className={`text-[36px] leading-[1.04] font-medium tracking-[-0.035em] text-balance sm:text-[52px] ${
+      className={`text-[30px] leading-[1.1] font-medium tracking-[-0.03em] text-balance sm:text-[40px] ${
         light ? "text-white" : "text-fg"
       } ${className}`}
     >

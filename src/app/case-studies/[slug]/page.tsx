@@ -62,14 +62,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </Container>
       </section>
 
-      <section className="py-16 sm:py-24">
+      <section className="py-14 sm:py-20">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[360px_1fr] lg:gap-20">
+          <div className="grid gap-12 lg:grid-cols-[320px_1fr] lg:gap-16">
             <aside className="lg:sticky lg:top-28 lg:self-start">
               <FadeUp>
                 <div className="overflow-hidden rounded-[22px] bg-deep p-7 text-white">
                   <p className="text-[11.5px] tracking-[0.14em] text-white/55 uppercase">Headline result</p>
-                  <p className="mt-4 font-display text-[64px] leading-none font-medium tracking-[-0.05em]">{c.headline.value}</p>
+                  <p className="mt-4 font-display text-[52px] leading-none font-medium tracking-[-0.045em]">{c.headline.value}</p>
                   <p className="mt-3 text-[15px] text-white/75">{c.headline.label}</p>
                   <div className="mt-7 grid gap-3 border-t border-white/12 pt-6">
                     {c.results.map((r) => (
@@ -87,13 +87,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
             <div>
               <FadeUp>
-                <p className="font-display text-[24px] leading-[1.35] tracking-[-0.02em] text-fg sm:text-[30px]">{c.summary}</p>
+                <p className="font-display text-[21px] leading-[1.45] tracking-[-0.015em] text-fg sm:text-[24px]">{c.summary}</p>
               </FadeUp>
 
               <div className="mt-16">
                 <FadeUp>
                   <Label>The challenge</Label>
-                  <p className="mt-5 text-[17px] leading-[1.75] text-muted">{c.challenge}</p>
+                  <p className="mt-5 text-[16px] leading-[1.75] text-muted">{c.challenge}</p>
                 </FadeUp>
               </div>
 
@@ -101,12 +101,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 <FadeUp>
                   <Label>Our approach</Label>
                 </FadeUp>
-                <Stagger className="mt-6 grid gap-3" gap={0.08}>
+                <Stagger className="mt-6 border-t border-line" gap={0.08}>
                   {c.approach.map((a, i) => (
                     <Item key={a.title}>
-                      <div className="grid gap-2 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[48px_200px_1fr] sm:gap-5 sm:p-6">
+                      <div className="grid gap-2 border-b border-line py-5 sm:grid-cols-[40px_190px_1fr] sm:gap-5">
                         <span className="font-display text-[15px] text-brand tnum">{String(i + 1).padStart(2, "0")}</span>
-                        <p className="font-display text-[18px] tracking-[-0.015em]">{a.title}</p>
+                        <p className="font-display text-[16.5px] tracking-[-0.01em]">{a.title}</p>
                         <p className="text-[15px] leading-relaxed text-muted">{a.body}</p>
                       </div>
                     </Item>
@@ -125,7 +125,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </FadeUp>
               </div>
 
-              <div className="mt-16 grid gap-4 sm:grid-cols-2">
+              <div className="mt-14 grid gap-4 sm:grid-cols-2">
                 <FadeUp>
                   <Ph label={`${c.client}: team working session`} variant={idx + 2} tone="sky" className="aspect-[4/3] rounded-[20px]" />
                 </FadeUp>
@@ -139,23 +139,23 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </section>
 
       <section className="px-2.5 sm:px-3">
-        <div className="relative overflow-hidden rounded-[24px] bg-surface-3/70 px-6 py-20 text-center sm:rounded-[28px] sm:py-28">
+        <div className="relative overflow-hidden rounded-[24px] bg-surface-3/70 px-6 py-16 text-center sm:rounded-[28px] sm:py-20">
           <svg className="mx-auto h-10 w-10 text-brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M4 17h4l2-4V7H4v6h3zm9 0h4l2-4V7h-6v6h3z" />
           </svg>
-          <p className="mx-auto mt-8 max-w-[860px] font-display text-[30px] leading-[1.2] font-medium tracking-[-0.035em] text-balance sm:text-[46px]">
+          <p className="mx-auto mt-8 max-w-[760px] font-display text-[26px] leading-[1.25] font-medium tracking-[-0.03em] text-balance sm:text-[34px]">
             <Lines lines={[c.takeaway]} />
           </p>
           <p className="mt-6 text-[14px] text-muted">The takeaway · {c.client}</p>
         </div>
       </section>
 
-      <section className="py-20 sm:py-24">
+      <section className="py-16 sm:py-20">
         <Container>
-          <Link href={`/case-studies/${next.slug}`} className="group grid items-center gap-8 md:grid-cols-[1fr_360px]">
+          <Link href={`/case-studies/${next.slug}`} className="group grid items-center gap-8 md:grid-cols-[1fr_300px]">
             <div>
               <p className="text-[12px] tracking-[0.14em] text-muted uppercase">Next case study</p>
-              <p className="mt-4 font-display text-[34px] leading-[1.08] font-medium tracking-[-0.035em] transition-colors group-hover:text-brand sm:text-[48px]">
+              <p className="mt-4 font-display text-[28px] leading-[1.12] font-medium tracking-[-0.03em] transition-colors group-hover:text-brand sm:text-[34px]">
                 {next.title}
               </p>
               <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-brand">

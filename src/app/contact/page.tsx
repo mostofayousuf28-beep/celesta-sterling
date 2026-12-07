@@ -56,7 +56,7 @@ export default function ContactPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-deep/95 via-deep/35 to-transparent" />
                 <div className="relative flex h-full flex-col justify-end p-7 sm:p-10">
                   <Label light>Reach out</Label>
-                  <h2 className="mt-4 text-[38px] leading-[1.02] font-medium tracking-[-0.04em] sm:text-[48px]">
+                  <h2 className="mt-4 text-[32px] leading-[1.06] font-medium tracking-[-0.035em] sm:text-[38px]">
                     Speak with
                     <br />
                     our advisors
@@ -74,16 +74,16 @@ export default function ContactPage() {
             </FadeUp>
           </div>
 
-          <Stagger className="mt-4 grid gap-4 md:grid-cols-3" gap={0.1}>
+          <Stagger className="mt-16 grid gap-10 md:grid-cols-3" gap={0.1}>
             {ways.map((w) => (
               <Item key={w.t}>
-                <div className="flex h-full flex-col rounded-[24px] border border-line bg-surface p-7">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-surface-3 text-fg">
+                <div className="flex h-full flex-col border-t border-line pt-6">
+                  <span className="inline-flex text-brand">
                     <Icon name={w.icon} className="h-5 w-5" />
                   </span>
-                  <p className="mt-10 font-display text-[23px] tracking-[-0.02em]">{w.t}</p>
+                  <p className="mt-5 font-display text-[20px] tracking-[-0.015em]">{w.t}</p>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted">{w.b}</p>
-                  <div className="mt-auto pt-8">
+                  <div className="mt-auto pt-6">
                     <Btn href={w.href} arrow={false}>
                       {w.cta}
                     </Btn>

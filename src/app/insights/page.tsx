@@ -37,7 +37,7 @@ export default function InsightsPage() {
               </div>
               <div className="p-4 sm:p-6 lg:pr-10">
                 <p className="inline-flex rounded-full bg-accent-soft px-3 py-1 text-[12px] font-medium text-brand">Latest · {feat.category}</p>
-                <h2 className="mt-5 text-[30px] leading-[1.1] font-medium tracking-[-0.03em] text-balance transition-colors group-hover:text-brand sm:text-[40px]">
+                <h2 className="mt-5 text-[26px] leading-[1.15] font-medium tracking-[-0.025em] text-balance transition-colors group-hover:text-brand sm:text-[32px]">
                   {feat.title}
                 </h2>
                 <p className="mt-4 text-[15.5px] leading-relaxed text-muted">{feat.excerpt}</p>
@@ -64,7 +64,7 @@ export default function InsightsPage() {
                 <div className="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full bg-[radial-gradient(closest-side,rgba(232,140,206,0.45),transparent)]" />
                 <p className="relative text-[12px] tracking-[0.14em] text-white/60 uppercase">Monthly letter</p>
                 <div className="relative">
-                  <p className="font-display text-[28px] leading-[1.1] tracking-[-0.03em]">One useful idea on growth and capital, every month.</p>
+                  <p className="font-display text-[24px] leading-[1.15] tracking-[-0.025em]">One useful idea on growth and capital, every month.</p>
                   <a
                     href={`mailto:${site.email}?subject=${encodeURIComponent("Newsletter signup")}`}
                     className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14.5px] font-medium text-deep"

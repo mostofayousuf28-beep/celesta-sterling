@@ -34,7 +34,7 @@ export default function AboutPage() {
       />
 
       {/* Intro */}
-      <section className="py-20 sm:py-28">
+      <section className="py-16 sm:py-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.6fr_1.4fr]">
             <FadeUp>
@@ -44,7 +44,7 @@ export default function AboutPage() {
               <FadeUp>
                 <Avatars sub="Trusted by" caption="40+ businesses" />
               </FadeUp>
-              <h2 className="mt-7 text-[32px] leading-[1.1] font-medium tracking-[-0.035em] sm:text-[46px]">
+              <h2 className="mt-6 text-[26px] leading-[1.2] font-medium tracking-[-0.025em] sm:text-[34px]">
                 <Lines lines={["We started as Ontik Advisory with", "one belief: direction should come", "before execution."]} />
               </h2>
               <FadeUp delay={0.2}>
@@ -56,19 +56,12 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <Stagger className="mt-16 grid gap-4 md:grid-cols-3" gap={0.1}>
+          <Stagger className="mt-14 grid gap-10 md:grid-cols-3" gap={0.1}>
             <Item>
               <Feature icon="flow" title="Clear direction" body="We cut through uncertainty to find what matters most and a focused path forward for your team." />
             </Item>
             <Item>
-              <div className="relative h-full min-h-[300px] overflow-hidden rounded-[22px] text-white">
-                <Ph label={media.about1.brief} src={media.about1.src} tone="navy" variant={1} className="absolute inset-0" showLabel={false} />
-                <div className="absolute inset-0 bg-gradient-to-t from-deep/90 via-deep/30 to-transparent" />
-                <div className="relative flex h-full flex-col justify-end p-7">
-                  <p className="font-display text-[22px] tracking-[-0.02em]">Practical insight</p>
-                  <p className="mt-2 text-[14.5px] leading-relaxed text-white/75">Commercial perspective and hands-on support to solve challenges and unlock new opportunities.</p>
-                </div>
-              </div>
+              <Feature icon="spark" title="Practical insight" body="Commercial perspective and hands-on support to solve challenges and unlock new opportunities." />
             </Item>
             <Item>
               <Feature icon="chart" title="Lasting impact" body="Work designed to strengthen performance today while building foundations for sustainable growth." />
@@ -94,7 +87,7 @@ export default function AboutPage() {
 
       {/* Principles */}
       <section className="px-2.5 sm:px-3">
-        <div className="relative overflow-hidden rounded-[24px] bg-deep py-20 text-white sm:rounded-[28px] sm:py-28">
+        <div className="relative overflow-hidden rounded-[24px] bg-deep py-16 text-white sm:rounded-[28px] sm:py-24">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[400px] bg-[radial-gradient(60%_80%_at_50%_0%,rgba(153,59,134,0.4),transparent)]" />
           <Container className="relative">
             <div className="mx-auto max-w-[600px] text-center">
@@ -110,8 +103,8 @@ export default function AboutPage() {
                 </p>
               </FadeUp>
             </div>
-            <div className="mt-14 grid gap-4 lg:grid-cols-[1fr_0.9fr_1fr]">
-              <div className="grid gap-4">
+            <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1fr_0.8fr_1fr]">
+              <div className="grid gap-10">
                 {values.slice(0, 2).map((v, i) => (
                   <FadeUp key={v.title} delay={i * 0.1}>
                     <Value icon={valueIcons[i]} title={v.title} body={v.body} />
@@ -119,9 +112,9 @@ export default function AboutPage() {
                 ))}
               </div>
               <Unveil className="rounded-[22px]">
-                <Ph label={media.aboutValues.brief} src={media.aboutValues.src} variant={2} className="h-full min-h-[340px]" />
+                <Ph label={media.aboutValues.brief} src={media.aboutValues.src} variant={2} className="aspect-[4/5] w-full" />
               </Unveil>
-              <div className="grid gap-4">
+              <div className="grid gap-10">
                 {values.slice(2).map((v, i) => (
                   <FadeUp key={v.title} delay={0.15 + i * 0.1}>
                     <Value icon={valueIcons[i + 2]} title={v.title} body={v.body} />
@@ -134,7 +127,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="py-20 sm:py-28">
+      <section className="py-16 sm:py-24">
         <Container>
           <div className="mx-auto max-w-[600px] text-center">
             <FadeUp>
@@ -155,7 +148,7 @@ export default function AboutPage() {
                   </div>
                   <div className="mt-4 flex items-start justify-between gap-2">
                     <div>
-                      <p className="font-display text-[18px] tracking-[-0.015em]">{p.name}</p>
+                      <p className="font-display text-[17px] tracking-[-0.01em]">{p.name}</p>
                       <p className="mt-0.5 text-[13.5px] text-muted">{p.role}</p>
                     </div>
                     <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label={`${p.name} on LinkedIn`} className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-3 text-[12px] font-semibold text-fg transition-colors hover:bg-accent hover:text-on-accent">
@@ -167,7 +160,7 @@ export default function AboutPage() {
             ))}
           </Stagger>
           <FadeUp className="mt-14">
-            <div className="flex flex-col gap-4 rounded-[22px] border border-line bg-surface p-6 sm:flex-row sm:items-center sm:p-7">
+            <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
               <p className="shrink-0 text-[12px] tracking-[0.14em] text-muted uppercase sm:w-[180px]">Advisory network</p>
               <div className="flex flex-wrap gap-2">
                 {advisors.map((a) => (
@@ -183,7 +176,7 @@ export default function AboutPage() {
 
       {/* Advantage */}
       <section className="px-2.5 sm:px-3">
-        <div className="rounded-[24px] bg-surface-3/60 py-20 sm:rounded-[28px] sm:py-24">
+        <div className="py-8 sm:py-12">
           <Container>
             <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
               <div className="flex flex-col justify-between gap-8">
@@ -204,15 +197,15 @@ export default function AboutPage() {
                   <Btn href={site.calendly}>Book a consultation</Btn>
                 </FadeUp>
               </div>
-              <Stagger className="grid gap-4 sm:grid-cols-2" gap={0.1}>
-                {advantages.map((a, i) => (
-                  <Item key={a.t} className={i % 2 ? "sm:translate-y-10" : ""}>
-                    <div className="flex h-full min-h-[260px] flex-col rounded-[22px] border border-line bg-surface p-6">
-                      <p className="font-display text-[20px] leading-tight tracking-[-0.02em]">{a.t}</p>
-                      <span className="my-auto inline-flex h-16 w-16 items-center justify-center self-center rounded-2xl border border-line text-brand">
-                        <Icon name={a.icon} className="h-7 w-7" strokeWidth={1.3} />
+              <Stagger className="grid gap-x-10 gap-y-10 sm:grid-cols-2" gap={0.1}>
+                {advantages.map((a) => (
+                  <Item key={a.t}>
+                    <div className="h-full border-t border-line pt-6">
+                      <span className="inline-flex text-brand">
+                        <Icon name={a.icon} className="h-5 w-5" />
                       </span>
-                      <p className="text-[14.5px] leading-relaxed text-muted">{a.b}</p>
+                      <p className="mt-4 font-display text-[19px] leading-tight tracking-[-0.015em]">{a.t}</p>
+                      <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{a.b}</p>
                     </div>
                   </Item>
                 ))}
@@ -230,11 +223,11 @@ export default function AboutPage() {
 
 function Feature({ icon, title, body }: { icon: string; title: string; body: string }) {
   return (
-    <div className="flex h-full min-h-[300px] flex-col rounded-[22px] border border-line bg-surface p-7">
-      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-surface-3 text-brand">
+    <div className="h-full border-t border-line pt-6">
+      <span className="inline-flex text-brand">
         <Icon name={icon} className="h-5 w-5" />
       </span>
-      <p className="mt-auto font-display text-[22px] tracking-[-0.02em]">{title}</p>
+      <p className="mt-4 font-display text-[19px] tracking-[-0.015em]">{title}</p>
       <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{body}</p>
     </div>
   );
@@ -242,11 +235,11 @@ function Feature({ icon, title, body }: { icon: string; title: string; body: str
 
 function Value({ icon, title, body }: { icon: string; title: string; body: string }) {
   return (
-    <div className="h-full rounded-[22px] border border-white/10 bg-white/[0.06] p-6 transition-colors hover:bg-white/[0.1]">
-      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-glow">
-        <Icon name={icon} className="h-[18px] w-[18px]" />
+    <div className="h-full border-t border-white/15 pt-6">
+      <span className="inline-flex text-glow">
+        <Icon name={icon} className="h-5 w-5" />
       </span>
-      <p className="mt-10 font-display text-[21px] tracking-[-0.02em]">{title}</p>
+      <p className="mt-4 font-display text-[19px] tracking-[-0.015em]">{title}</p>
       <p className="mt-2 text-[14.5px] leading-relaxed text-white/70">{body}</p>
     </div>
   );

@@ -41,7 +41,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <PageHero title={split(s.name)} lead={s.heroLead} crumbs={[{ label: "Services", href: "/services" }, { label: s.name }]}>
+      <PageHero title={split(s.name)} lead={s.heroLead} crumbs={[{ label: "Services", href: "/#services" }, { label: s.name }]}>
         <MountUp delay={0.75} className="mt-10 flex flex-wrap items-center gap-3 border-t border-white/15 pt-6">
           <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
             <Icon name={s.icon} className="h-[18px] w-[18px]" />
@@ -56,7 +56,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </PageHero>
 
       {/* Overview */}
-      <section className="py-20 sm:py-28">
+      <section className="py-16 sm:py-24">
         <Container>
           <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div className="lg:sticky lg:top-28">
@@ -69,22 +69,22 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <Label>Overview</Label>
               </FadeUp>
               <FadeUp delay={0.05}>
-                <h2 className="mt-5 text-[34px] leading-[1.06] font-medium tracking-[-0.035em] text-balance sm:text-[48px]">
+                <h2 className="mt-5 text-[28px] leading-[1.12] font-medium tracking-[-0.03em] text-balance sm:text-[36px]">
                   {s.heroTitle} <span className="text-brand">{s.heroAccent}</span>
                 </h2>
               </FadeUp>
               <FadeUp delay={0.1}>
-                <p className="mt-6 text-[16.5px] leading-relaxed text-muted">{s.short}</p>
+                <p className="mt-5 text-[16px] leading-relaxed text-muted">{s.short}</p>
               </FadeUp>
 
               <p className="mt-12 text-[13px] tracking-[0.12em] text-muted uppercase">{s.problemsTitle}</p>
-              <Stagger className="mt-4 grid gap-3" gap={0.08}>
+              <Stagger className="mt-4 border-t border-line" gap={0.08}>
                 {s.problems.map((p, i) => (
                   <Item key={p.title}>
-                    <div className="flex gap-5 rounded-2xl border border-line bg-surface p-5">
+                    <div className="flex gap-5 border-b border-line py-5">
                       <span className="font-display text-[15px] text-brand tnum">0{i + 1}</span>
                       <div>
-                        <p className="font-display text-[18px] tracking-[-0.015em]">{p.title}</p>
+                        <p className="font-display text-[17px] tracking-[-0.01em]">{p.title}</p>
                         <p className="mt-1 text-[14.5px] leading-relaxed text-muted">{p.body}</p>
                       </div>
                     </div>
@@ -93,12 +93,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </Stagger>
 
               <p className="mt-12 text-[13px] tracking-[0.12em] text-muted uppercase">What you walk away with</p>
-              <Stagger className="mt-4 grid gap-3 sm:grid-cols-2" gap={0.06}>
+              <Stagger className="mt-4 grid gap-x-6 sm:grid-cols-2" gap={0.06}>
                 {s.outcomes.map((o) => (
                   <Item key={o}>
-                    <div className="flex items-center gap-3 rounded-2xl bg-surface-3/70 px-4 py-3.5 text-[15px]">
-                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
-                        <Check className="h-3.5 w-3.5" />
+                    <div className="flex items-center gap-3 border-b border-line py-3.5 text-[15px]">
+                      <span className="inline-flex shrink-0 text-brand">
+                        <Check className="h-4 w-4" />
                       </span>
                       {o}
                     </div>
@@ -112,7 +112,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       {/* Offerings */}
       <section className="px-2.5 sm:px-3">
-        <div className="relative overflow-hidden rounded-[24px] bg-deep py-20 text-white sm:rounded-[28px] sm:py-28">
+        <div className="relative overflow-hidden rounded-[24px] bg-deep py-16 text-white sm:rounded-[28px] sm:py-24">
           <div className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[620px] rounded-full bg-[radial-gradient(closest-side,rgba(153,59,134,0.45),transparent)]" />
           <Container className="relative">
             <div className="grid gap-6 lg:grid-cols-[1fr_380px] lg:items-end">
@@ -130,22 +130,22 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </p>
               </FadeUp>
             </div>
-            <Stagger className="mt-14 grid gap-4 md:grid-cols-2" gap={0.1}>
+            <Stagger className="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-2" gap={0.1}>
               {s.offerings.map((o, i) => (
                 <Item key={o.title}>
-                  <div className="group h-full rounded-[22px] border border-white/10 bg-white/[0.06] p-6 backdrop-blur-sm transition-colors hover:bg-white/[0.1] sm:p-8">
+                  <div className="h-full border-t border-white/15 pt-6">
                     <div className="flex items-center justify-between">
                       <span className="font-display text-[14px] text-glow tnum">0{i + 1}</span>
                       <span className="h-px flex-1 mx-4 bg-white/10" />
                       <span className="text-[12px] tracking-[0.12em] text-white/50 uppercase">{o.points.length} parts</span>
                     </div>
-                    <h3 className="mt-6 text-[26px] leading-[1.1] font-medium tracking-[-0.025em]">{o.title}</h3>
+                    <h3 className="mt-5 text-[22px] leading-[1.15] font-medium tracking-[-0.02em]">{o.title}</h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-white/70">{o.body}</p>
                     <ul className="mt-6 grid gap-2.5">
                       {o.points.map((p) => (
                         <li key={p} className="flex items-start gap-3 text-[14.5px] text-white/90">
-                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-deep">
-                            <Check className="h-3 w-3" />
+                          <span className="mt-0.5 inline-flex shrink-0 text-glow">
+                            <Check className="h-4 w-4" />
                           </span>
                           {p}
                         </li>
@@ -160,7 +160,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       </section>
 
       {/* Deliverables + process */}
-      <section className="py-20 sm:py-28">
+      <section className="py-16 sm:py-24">
         <Container>
           <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
             <div>
@@ -175,7 +175,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   <FadeUp key={d} delay={i * 0.05}>
                     <div className="flex items-center gap-5 py-4">
                       <span className="font-display text-[14px] text-muted tnum">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="font-display text-[20px] tracking-[-0.02em] sm:text-[22px]">{d}</span>
+                      <span className="font-display text-[17px] tracking-[-0.01em] sm:text-[18px]">{d}</span>
                     </div>
                     <DrawLine />
                   </FadeUp>
@@ -199,7 +199,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                           {p.n}
                         </span>
                         <div className="pt-1.5">
-                          <p className="font-display text-[19px] tracking-[-0.015em]">{p.title}</p>
+                          <p className="font-display text-[17px] tracking-[-0.01em]">{p.title}</p>
                           <p className="mt-1 text-[14.5px] leading-relaxed text-muted">{p.body}</p>
                         </div>
                       </div>
@@ -249,20 +249,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <FadeUp>
             <Label>Explore other services</Label>
           </FadeUp>
-          <Stagger className="mt-6 grid gap-3 md:grid-cols-3" gap={0.08}>
+          <Stagger className="mt-6 grid border-t border-line md:grid-cols-3" gap={0.08}>
             {others.map((o) => (
               <Item key={o.slug}>
                 <Link
                   href={`/services/${o.slug}`}
-                  className="group flex h-full flex-col rounded-[22px] border border-line bg-surface p-6 transition-all hover:-translate-y-1 hover:border-brand/30"
+                  className="group flex h-full flex-col border-b border-line py-6 md:border-b-0 md:pr-8"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-3 text-fg">
-                      <Icon name={o.icon} className="h-[18px] w-[18px]" />
+                    <span className="inline-flex text-brand">
+                      <Icon name={o.icon} className="h-5 w-5" />
                     </span>
                     <ArrowUpRight className="h-4 w-4 text-muted transition-all group-hover:rotate-45 group-hover:text-brand" />
                   </div>
-                  <p className="mt-6 font-display text-[21px] leading-tight tracking-[-0.02em]">{o.name}</p>
+                  <p className="mt-4 font-display text-[19px] leading-tight tracking-[-0.015em] transition-colors group-hover:text-brand">{o.name}</p>
                   <p className="mt-2 text-[14px] leading-relaxed text-muted">{o.short}</p>
                 </Link>
               </Item>

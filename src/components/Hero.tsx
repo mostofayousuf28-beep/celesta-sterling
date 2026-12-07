@@ -35,11 +35,11 @@ export function PageHero({
     <section className="px-2.5 pt-2.5 sm:px-3 sm:pt-3">
       <div
         className={`relative isolate overflow-hidden rounded-[24px] text-white sm:rounded-[28px] ${
-          tall ? "min-h-[640px] sm:min-h-[680px]" : "min-h-[480px] sm:min-h-[540px]"
+          tall ? "min-h-[560px] sm:min-h-[600px]" : "min-h-[400px] sm:min-h-[440px]"
         }`}
       >
         <Liquid />
-        <div className="relative mx-auto flex min-h-[inherit] max-w-[1240px] flex-col justify-end px-6 pt-32 pb-10 sm:px-10 sm:pb-12">
+        <div className="relative mx-auto flex min-h-[inherit] max-w-[1160px] flex-col justify-end px-6 pt-28 pb-9 sm:px-10 sm:pb-11">
           {crumbs && (
             <MountUp delay={0.05} className="mb-6">
               <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[13px] text-white/65">
@@ -64,14 +64,14 @@ export function PageHero({
           <div className="grid items-end gap-8 lg:grid-cols-[1fr_320px]">
             <h1
               className={`font-medium tracking-[-0.045em] ${
-                size === "md" ? "text-[40px] leading-[1] sm:text-[60px] lg:text-[72px]" : "text-[52px] leading-[0.95] sm:text-[84px] lg:text-[96px]"
+                size === "md" ? "text-[34px] leading-[1.05] sm:text-[46px] lg:text-[52px]" : "text-[44px] leading-[1] sm:text-[60px] lg:text-[68px]"
               }`}
             >
               <Lines lines={title} onMount delay={0.15} />
             </h1>
             {lead && (
               <MountUp delay={0.55}>
-                <p className="max-w-[320px] text-[15.5px] leading-relaxed text-white/80">{lead}</p>
+                <p className="max-w-[320px] text-[15px] leading-relaxed text-white/80">{lead}</p>
               </MountUp>
             )}
           </div>

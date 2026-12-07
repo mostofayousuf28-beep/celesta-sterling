@@ -31,10 +31,10 @@ export default function CaseStudiesPage() {
               </Item>
             ))}
             <Item>
-              <div className="flex h-full min-h-[360px] flex-col justify-between rounded-[22px] border border-dashed border-line p-7">
+              <div className="flex h-full min-h-[320px] flex-col justify-between rounded-[20px] border border-dashed border-line p-7">
                 <p className="text-[12px] tracking-[0.14em] text-muted uppercase">More coming soon</p>
                 <div>
-                  <p className="font-display text-[26px] leading-[1.15] tracking-[-0.025em]">Your story could be next.</p>
+                  <p className="font-display text-[22px] leading-[1.2] tracking-[-0.02em]">Your story could be next.</p>
                   <p className="mt-3 text-[15px] leading-relaxed text-muted">Several engagements are under NDA. Ask us on a call and we&apos;ll walk you through relevant work.</p>
                 </div>
               </div>
@@ -46,10 +46,10 @@ export default function CaseStudiesPage() {
       <section className="pb-20 sm:pb-28">
         <Container>
           <FadeUp>
-            <div className="grid gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {stats.map((s) => (
-                <div key={s.label} className="bg-surface p-7">
-                  <p className="font-display text-[48px] leading-none font-medium tracking-[-0.05em]">
+                <div key={s.label} className="border-t border-line pt-6">
+                  <p className="font-display text-[40px] leading-none font-medium tracking-[-0.045em]">
                     <CountUp to={s.value} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals ?? 0} />
                   </p>
                   <p className="mt-5 text-[15px] font-medium">{s.label}</p>

@@ -38,7 +38,7 @@ export default function ToolsPage() {
         </Container>
       </section>
 
-      <section className="pb-20 sm:pb-28">
+      <section className="pb-16 sm:pb-24">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
@@ -49,13 +49,13 @@ export default function ToolsPage() {
                 <Lines lines={["Numbers first,", "then a", "conversation."]} />
               </H2>
             </div>
-            <Stagger className="grid gap-3" gap={0.1}>
+            <Stagger className="border-t border-line" gap={0.1}>
               {steps.map((s) => (
                 <Item key={s.n}>
-                  <div className="flex gap-6 rounded-[20px] border border-line bg-surface p-6">
-                    <span className="font-display text-[34px] leading-none font-medium tracking-[-0.04em] text-brand tnum">{s.n}</span>
+                  <div className="flex gap-6 border-b border-line py-6">
+                    <span className="font-display text-[24px] leading-none font-medium tracking-[-0.03em] text-brand tnum">{s.n}</span>
                     <div>
-                      <p className="font-display text-[20px] tracking-[-0.02em]">{s.t}</p>
+                      <p className="font-display text-[18px] tracking-[-0.015em]">{s.t}</p>
                       <p className="mt-1 text-[15px] leading-relaxed text-muted">{s.b}</p>
                     </div>
                   </div>

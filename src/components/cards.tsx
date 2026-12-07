@@ -29,7 +29,7 @@ export function ServiceCard({ s, i }: { s: Service; i: number }) {
   const m = serviceMedia(s.slug);
   return (
     <article className="grid overflow-hidden rounded-[24px] border border-line bg-surface p-3 shadow-[0_30px_80px_-40px_rgba(50,12,52,0.35)] md:grid-cols-[0.95fr_1.05fr] md:gap-2">
-      <Ph label={m.brief} src={m.src} variant={i} className="aspect-[4/3] rounded-[18px] md:aspect-auto md:min-h-[400px]" />
+      <Ph label={m.brief} src={m.src} variant={i} className="aspect-[4/3] rounded-[18px] md:aspect-auto md:min-h-[340px]" />
       <div className="flex flex-col p-4 sm:p-7">
         <div className="flex items-center justify-between">
           <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-surface-3 text-fg">
@@ -37,7 +37,7 @@ export function ServiceCard({ s, i }: { s: Service; i: number }) {
           </span>
           <span className="font-display text-[13px] text-muted tnum">0{i + 1}</span>
         </div>
-        <h3 className="mt-6 text-[28px] leading-[1.08] font-medium tracking-[-0.03em] sm:text-[34px]">{s.name}</h3>
+        <h3 className="mt-6 text-[24px] leading-[1.12] font-medium tracking-[-0.025em] sm:text-[28px]">{s.name}</h3>
         <p className="mt-3 max-w-[440px] text-[15px] leading-relaxed text-muted">{s.short}</p>
         <p className="mt-7 text-[14px] font-medium text-fg">What&apos;s included</p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -81,7 +81,7 @@ export function CaseCard({ c, i = 0 }: { c: CaseStudy; i?: number }) {
           {caseMetric[c.slug] ?? c.headline.value}
         </span>
       </div>
-      <h3 className="mt-2 text-[21px] leading-[1.2] font-medium tracking-[-0.02em] text-balance transition-colors group-hover:text-brand sm:text-[23px]">
+      <h3 className="mt-2 text-[19px] leading-[1.25] font-medium tracking-[-0.015em] text-balance transition-colors group-hover:text-brand">
         {c.title}
       </h3>
       <div className="mt-6 h-px w-full bg-line" />
@@ -103,7 +103,7 @@ export function PostCard({ p, i = 0 }: { p: Post; i?: number }) {
         <span className="h-1 w-1 rounded-full bg-muted/60" />
         <span>{p.category}</span>
       </div>
-      <h3 className="mt-2 text-[21px] leading-[1.22] font-medium tracking-[-0.02em] text-balance transition-colors group-hover:text-brand">{p.title}</h3>
+      <h3 className="mt-2 text-[19px] leading-[1.25] font-medium tracking-[-0.015em] text-balance transition-colors group-hover:text-brand">{p.title}</h3>
     </Link>
   );
 }
@@ -127,7 +127,7 @@ export function ToolCard({ t, i, big = false }: { t: ToolMeta; i: number; big?: 
         </span>
         <span className={`text-[12px] tracking-[0.12em] uppercase ${big ? "text-white/60" : "text-muted"}`}>Free · 0{i + 1}</span>
       </div>
-      <h3 className={`relative mt-8 font-medium tracking-[-0.03em] ${big ? "text-[34px] leading-[1.05] sm:text-[40px]" : "text-[23px] leading-[1.15]"}`}>{t.name}</h3>
+      <h3 className={`relative mt-8 font-medium tracking-[-0.03em] ${big ? "text-[30px] leading-[1.08] sm:text-[34px]" : "text-[20px] leading-[1.2]"}`}>{t.name}</h3>
       <p className={`relative mt-3 text-[15px] leading-relaxed ${big ? "max-w-[420px] text-white/75" : "text-muted"}`}>{big ? t.description : t.short}</p>
       <div className="relative mt-6 flex flex-wrap gap-2">
         {t.outputs.map((o) => (

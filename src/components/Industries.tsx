@@ -26,9 +26,9 @@ export function Industries() {
     <section className="px-2.5 sm:px-3">
       <div className="relative overflow-hidden rounded-[24px] bg-deep text-white sm:rounded-[28px]">
         <div className="pointer-events-none absolute -bottom-40 -left-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(153,59,134,0.45),transparent)]" />
-        <div className="relative mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-12 sm:px-10 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="relative mx-auto grid max-w-[1120px] items-center gap-10 px-5 py-12 sm:px-10 sm:py-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <FadeUp>
-            <div className="relative aspect-square overflow-hidden rounded-[22px] sm:aspect-[5/4] lg:aspect-square">
+            <div className="relative aspect-square overflow-hidden rounded-[20px] sm:aspect-[5/4] lg:aspect-[5/5.2]">
               <AnimatePresence initial={false}>
                 <motion.div
                   key={active}
@@ -81,7 +81,7 @@ export function Industries() {
                     <motion.span
                       animate={{ opacity: i === active ? 1 : 0.22, x: i === active ? 8 : 0 }}
                       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                      className="block font-display text-[30px] leading-[1.22] font-medium tracking-[-0.035em] sm:text-[44px] lg:text-[52px]"
+                      className="block font-display text-[26px] leading-[1.25] font-medium tracking-[-0.03em] sm:text-[34px] lg:text-[40px]"
                     >
                       {x.name}
                     </motion.span>

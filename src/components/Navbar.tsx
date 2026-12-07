@@ -39,7 +39,8 @@ export function Navbar() {
           className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1 backdrop-blur-md lg:flex"
         >
           {nav.map((l) => {
-            const active = pathname === l.href || pathname.startsWith(l.href + "/");
+            const base = l.href.replace("/#", "/");
+            const active = pathname === base || pathname.startsWith(base + "/");
             return (
               <Link
                 key={l.href}

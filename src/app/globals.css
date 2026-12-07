@@ -294,3 +294,60 @@ details > summary::-webkit-details-marker {
     scroll-behavior: auto;
   }
 }
+
+/* ---------- Ambient moving light (dark mode only) ---------- */
+.ambient {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+[data-theme="dark"] .ambient {
+  display: block;
+}
+.ambient__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.ambient__blob--a {
+  width: 46vw;
+  height: 46vw;
+  left: -10vw;
+  top: -8vh;
+  background: radial-gradient(closest-side, rgba(153, 59, 134, 1), transparent);
+  animation: ambient-a 26s ease-in-out infinite alternate;
+}
+.ambient__blob--b {
+  width: 40vw;
+  height: 40vw;
+  right: -12vw;
+  top: 30vh;
+  background: radial-gradient(closest-side, rgba(83, 31, 85, 1), transparent);
+  animation: ambient-b 32s ease-in-out infinite alternate;
+}
+.ambient__blob--c {
+  width: 34vw;
+  height: 34vw;
+  left: 30vw;
+  bottom: -14vh;
+  background: radial-gradient(closest-side, rgba(199, 118, 181, 0.85), transparent);
+  opacity: 0.22;
+  animation: ambient-c 38s ease-in-out infinite alternate;
+}
+@keyframes ambient-a {
+  to { transform: translate3d(28vw, 22vh, 0) scale(1.15); }
+}
+@keyframes ambient-b {
+  to { transform: translate3d(-30vw, -18vh, 0) scale(0.9); }
+}
+@keyframes ambient-c {
+  to { transform: translate3d(-18vw, -40vh, 0) scale(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient__blob { animation: none; }
+}

@@ -10,7 +10,7 @@ const icons = ["calendar", "rocket", "people"];
 /** Engagement models (formerly the Pricing page), shown on the home page. */
 export function PricingSection() {
   return (
-    <section id="pricing" className="scroll-mt-24 pt-24 sm:pt-32">
+    <section id="pricing" className="scroll-mt-24 py-16 sm:py-24">
       <Container>
         <div className="mx-auto max-w-[640px] text-center">
           <FadeUp>
@@ -45,10 +45,10 @@ export function PricingSection() {
                     <span className={`relative inline-flex h-11 w-11 items-center justify-center rounded-xl ${f ? "bg-white/10" : "bg-surface-3 text-fg"}`}>
                       <Icon name={icons[i]} className="h-5 w-5" />
                     </span>
-                    <h2 className="relative mt-7 text-[26px] font-medium tracking-[-0.025em]">{m.name}</h2>
+                    <h2 className="relative mt-6 text-[22px] font-medium tracking-[-0.02em]">{m.name}</h2>
                     <p className={`relative mt-2 text-[14.5px] leading-relaxed ${f ? "text-white/70" : "text-muted"}`}>{m.body}</p>
                     <p className="relative mt-7 flex items-baseline gap-2">
-                      <span className="font-display text-[48px] leading-none font-medium tracking-[-0.045em]">{m.price}</span>
+                      <span className="font-display text-[38px] leading-none font-medium tracking-[-0.04em]">{m.price}</span>
                       <span className={`text-[14px] ${f ? "text-white/60" : "text-muted"}`}>/ {m.cadence}</span>
                     </p>
                     <div className={`relative my-7 h-px ${f ? "bg-white/12" : "bg-line"}`} />

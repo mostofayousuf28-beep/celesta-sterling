@@ -8,7 +8,7 @@ import { Newsletter } from "./Newsletter";
 const pages = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
+  { label: "Services", href: "/#services" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Insights", href: "/insights" },

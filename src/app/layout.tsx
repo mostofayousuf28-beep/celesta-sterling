@@ -42,9 +42,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <div className="ambient" aria-hidden="true">
+          <div className="ambient__blob ambient__blob--a" />
+          <div className="ambient__blob ambient__blob--b" />
+          <div className="ambient__blob ambient__blob--c" />
+        </div>
         <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <div className="relative z-10">
+          <main>{children}</main>
+          <Footer />
+        </div>
       </body>
     </html>
   );
