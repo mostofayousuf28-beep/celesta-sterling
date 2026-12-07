@@ -27,8 +27,8 @@ export const media = {
 
   caseExtras: {
     "tipsoi-vision-to-100k-backing": [{ brief: "Sticky notes in a clean grid on a glass wall", src: "/images/flow/tipsoi-team.jpg" }, { brief: "A minimal clock face with hands made of light", src: "/images/flow/tipsoi-product.jpg" }],
-    "fitmate-second-wind": [{ brief: "A whiteboard with an upward growth curve", src: "/images/flow/fitmate-team.jpg" }, { brief: "A phone showing a fitness check-in on a desk", src: "/images/flow/fitmate-product.jpg" }],
-    "lazychat-concept-to-capital": [{ brief: "A laptop showing a pitch slide on an office desk", src: "/images/flow/lazychat-team.jpg" }, { brief: "A phone showing a chat beside a small parcel", src: "/images/flow/lazychat-product.jpg" }],
+    "fitmate-second-wind": [{ brief: "A whiteboard with an upward growth curve", src: "/images/flow/fitmate-team.jpg" }, { brief: "Gym access cards fanned on an office desk", src: "/images/flow/fitmate-product.jpg" }],
+    "lazychat-concept-to-capital": [{ brief: "A laptop showing a pitch slide on an office desk", src: "/images/flow/lazychat-team.jpg" }, { brief: "A phone showing a chat on an office desk", src: "/images/flow/lazychat-product.jpg" }],
   } as Record<string, Media[]>,
 
   posts: {
@@ -47,7 +47,13 @@ export const media = {
     { brief: "A research report and regional map on a meeting table", src: "/images/flow/ind-development.jpg" },
   ] as Media[],
 
-  team: {} as Record<string, Media>,
+  team: {
+    "Radin Ahmed": { brief: "Silhouette portrait, Radin Ahmed", src: "/images/flow/team-radin.jpg" },
+    "Tanvir Mahmud": { brief: "Silhouette portrait, Tanvir Mahmud", src: "/images/flow/team-tanvir.jpg" },
+    "Aysha Sobhan": { brief: "Silhouette portrait, Aysha Sobhan", src: "/images/flow/team-aysha.jpg" },
+    "Rabiul Islam": { brief: "Silhouette portrait, Rabiul Islam", src: "/images/flow/team-rabiul.jpg" },
+    "Anika Tasnim": { brief: "Silhouette portrait, Anika Tasnim", src: "/images/flow/team-anika.jpg" },
+  } as Record<string, Media>,
 };
 
 export const postMedia = (slug: string): Media => media.posts[slug] ?? { brief: "Editorial image for the article" };
