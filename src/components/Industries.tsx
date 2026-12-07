@@ -55,9 +55,6 @@ export function Industries() {
                   <p className="mt-1 max-w-[380px] text-[16px] leading-snug text-white">{it.line}</p>
                 </motion.div>
               </AnimatePresence>
-              <span className="absolute top-4 left-4 inline-flex max-w-[80%] items-center rounded-full bg-black/25 px-2.5 py-1 text-[10.5px] text-white/85 backdrop-blur-md">
-                {m.brief}
-              </span>
             </div>
           </FadeUp>
 
