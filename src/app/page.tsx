@@ -52,8 +52,8 @@ function Hero() {
               Strategy &amp; advisory · Dhaka, Bangladesh
             </span>
           </MountUp>
-          <div className="mt-6 grid items-end gap-10 lg:grid-cols-[1fr_300px]">
-            <div>
+          <div className="mt-6">
+            <div className="lg:max-w-[calc(100%-340px)]">
               <h1 className="text-[46px] leading-[0.98] font-medium tracking-[-0.045em] sm:text-[64px] lg:text-[76px]">
                 <Lines lines={["Direction before", "execution."]} onMount delay={0.15} />
               </h1>
@@ -72,7 +72,7 @@ function Hero() {
                 </Btn>
               </MountUp>
             </div>
-            <MountUp delay={0.85}>
+            <MountUp delay={0.85} className="mt-10 max-w-[340px] lg:absolute lg:right-10 lg:bottom-12 lg:mt-0 lg:w-[300px]">
               <Link
                 href={`/case-studies/${tipsoi.slug}`}
                 className="group block rounded-[22px] border border-white/20 bg-white/10 p-2.5 backdrop-blur-xl transition-colors hover:bg-white/15"
