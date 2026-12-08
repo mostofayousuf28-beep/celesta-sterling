@@ -7,7 +7,7 @@
 export type Media = { brief: string; src?: string };
 
 export const media = {
-  heroCard: { brief: "A brass key upright on a stone plinth, amber glow behind", src: "/images/flow/hero-card.jpg" } as Media,
+  heroCard: { brief: "A laptop showing a rising chart on a boardroom table at dusk", src: "/images/flow/hero-card-office.jpg" } as Media,
   approach: { brief: "A laptop and a hand-drawn financial chart on a desk", src: "/images/flow/approach.jpg" } as Media,
   aboutValues: { brief: "Four plum sticky notes on an office glass wall", src: "/images/flow/about-values.jpg" } as Media,
   contact: { brief: "An open door in a plain wall, warm light spilling through", src: "/images/flow/contact.jpg" } as Media,

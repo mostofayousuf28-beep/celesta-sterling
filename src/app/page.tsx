@@ -45,7 +45,7 @@ function Hero() {
     <section className="px-2.5 pt-2.5 sm:px-3 sm:pt-3">
       <div className="relative isolate min-h-[640px] overflow-hidden rounded-[24px] text-white sm:min-h-[min(calc(100svh-24px),820px)] sm:rounded-[28px]">
         <Liquid />
-        <div className="relative mx-auto flex min-h-[inherit] max-w-[1160px] flex-col justify-end px-6 pt-28 pb-10 sm:px-10 sm:pb-12">
+        <div className="relative mx-auto flex min-h-[inherit] max-w-[1160px] flex-col justify-center px-6 pt-28 pb-14 sm:px-10 sm:pt-32 sm:pb-16">
           <MountUp delay={0.05}>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[12.5px] backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-glow" />
