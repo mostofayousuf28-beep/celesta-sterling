@@ -28,6 +28,7 @@ export default function ToolsPage() {
 
       <section className="py-16 sm:py-24">
         <Container>
+          <h2 className="sr-only">All free tools</h2>
           <Stagger className="grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-3" gap={0.08}>
             {tools.map((t, i) => (
               <Item key={t.slug} className={i === 0 ? "md:col-span-2 lg:row-span-2" : ""}>

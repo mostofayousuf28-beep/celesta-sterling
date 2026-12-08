@@ -86,3 +86,17 @@ export const engagementModels = [
     cta: "Talk to us",
   },
 ];
+
+/**
+ * PLACEHOLDER quotes, written to fill the testimonial wall until real client
+ * quotes are collected. They carry no names or company names on purpose.
+ * Replace each with a real quote (and real name/company) before launch.
+ */
+export const placeholderQuotes = [
+  { quote: "They turned a messy spreadsheet into a model investors actually trusted.", name: "Founder", role: "B2B SaaS startup" },
+  { quote: "Clear, honest and fast. We knew exactly what to fix before our first investor meeting.", name: "CEO", role: "Fintech startup" },
+  { quote: "Our operations finally run without me in every single decision.", name: "Managing Director", role: "Manufacturing SME" },
+  { quote: "The market research changed where we launched first, and it paid off.", name: "Head of Growth", role: "Consumer brand" },
+  { quote: "Their Virtual CFO support gives our board a monthly picture we can act on.", name: "Co-founder", role: "Health-tech company" },
+  { quote: "Rigorous on data, practical on recommendations. A rare combination.", name: "Programme Lead", role: "Development organisation" },
+];

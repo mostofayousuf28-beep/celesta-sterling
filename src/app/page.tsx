@@ -6,13 +6,12 @@ import { CtaSection } from "@/components/Cta";
 import { FaqSection } from "@/components/Faq";
 import { Icon } from "@/components/Icon";
 import { Industries } from "@/components/Industries";
-import { Carousel } from "@/components/Carousel";
 import { PricingSection } from "@/components/Pricing";
 import { DrawLine, FadeUp, Item, Lines, MountUp, StackList, Stagger, Unveil } from "@/components/motion";
 import { ArrowUpRight, Avatars, Btn, Check, Container, Cross, DuskBg, H2, Label, Ph } from "@/components/ui";
 import { LogoImage, LogoMark } from "@/components/Logo";
 import { caseStudies } from "@/content/caseStudies";
-import { clients, homeFaqs, stats, testimonials } from "@/content/company";
+import { clients, homeFaqs, placeholderQuotes, stats, testimonials } from "@/content/company";
 import { media } from "@/content/media";
 import { posts } from "@/content/posts";
 import { processSteps, services, values } from "@/content/services";
@@ -322,114 +321,132 @@ function Process() {
   );
 }
 
-/* ───────────────── 9. Trusted by leaders (manual endless slider) ───────────────── */
+/* ───────────────── 9. Client words & results (vertical wall) ───────────────── */
+type WallItem =
+  | { kind: "quote"; quote: string; name: string; role: string }
+  | { kind: "result"; client: string; metric: string; label: string; href: string; scene: "canyon" | "hills" | "dune" };
+
 function Trusted() {
   const [t1, t2] = testimonials;
   const [tipsoi, fitmate, lazychat] = caseStudies;
-  const cards = [
-    <Quote key="q1" t={t1} deep />,
-    <Result key="r1" client={tipsoi.client} metric="$100K" href={`/case-studies/${tipsoi.slug}`} text="Accepted into the Accelerating Asia cohort and secured $100,000 in investment." />,
-    <StatCard key="s1" big="4.9" label="Google rating" sub="From the founders and teams we work with" />,
-    <Quote key="q2" t={t2} />,
-    <Result key="r2" client={lazychat.client} metric="$50K" href={`/case-studies/${lazychat.slug}`} text="Closed $50,000 from a US-based angel and completed US incorporation." />,
-    <StatCard key="s2" big="$350K+" label="Raised by our clients" sub="Across angel, accelerator and institutional rounds" deep />,
-    <Result key="r3" client={fitmate.client} metric="2×" href={`/case-studies/${fitmate.slug}`} text="Rebuilt its investor story after a full pivot and raised an institutional round." />,
+  const q = placeholderQuotes;
+  const real = (t: (typeof testimonials)[number]): WallItem => ({ kind: "quote", quote: t.quote, name: t.name, role: `${t.role}, ${t.company}` });
+  const res = (c: (typeof caseStudies)[number], scene: "canyon" | "hills" | "dune"): WallItem => ({
+    kind: "result",
+    client: c.client,
+    metric: c.headline.value,
+    label: c.headline.label,
+    href: `/case-studies/${c.slug}`,
+    scene,
+  });
+  const cols: WallItem[][] = [
+    [res(tipsoi, "canyon"), { kind: "quote", ...q[0] }, real(t2), { kind: "quote", ...q[3] }],
+    [{ kind: "quote", ...q[1] }, res(fitmate, "hills"), { kind: "quote", ...q[4] }],
+    [real(t1), res(lazychat, "dune"), { kind: "quote", ...q[2] }, { kind: "quote", ...q[5] }],
   ];
+  const all = [...cols[0], ...cols[1], ...cols[2]];
+
   return (
     <section className="py-16 sm:py-24">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-8">
-          <div className="max-w-[620px]">
+          <div>
             <FadeUp>
-              <Label>Testimonials</Label>
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-4 py-1.5 text-[11.5px] font-medium tracking-[0.16em] text-fg uppercase">
+                <LogoMark className="h-3 w-3" /> Client words &amp; results
+              </span>
             </FadeUp>
-            <H2 className="mt-5">
-              <Lines lines={["Trusted by founders", "building what's next"]} />
+            <H2 className="mt-6">
+              <Lines
+                lines={[
+                  <>
+                    Founders who never <span className="text-brand">looked back.</span>
+                  </>,
+                ]}
+              />
             </H2>
-            <FadeUp delay={0.15}>
-              <p className="mt-5 max-w-[460px] text-[16px] leading-relaxed text-muted">
-                What changes when a business gets clear direction, in the words and numbers of the people we work with.
-              </p>
-            </FadeUp>
           </div>
-          <FadeUp>
-            <Btn href={site.calendly}>Book a consultation</Btn>
+          <FadeUp delay={0.1}>
+            <div className="flex items-center gap-4 rounded-2xl border border-line bg-surface/70 px-5 py-3.5">
+              <span className="font-display text-[34px] leading-none font-medium tracking-[-0.03em]">4.9</span>
+              <span className="leading-tight">
+                <Stars />
+                <span className="mt-1 block text-[13.5px] text-muted">Rated on Google</span>
+              </span>
+            </div>
           </FadeUp>
         </div>
-        <FadeUp delay={0.1} className="mt-14">
-          <Carousel items={cards} label="Testimonials and results" />
+
+        <FadeUp delay={0.15} className="mt-12">
+          {/* desktop: three columns drifting in opposite directions */}
+          <div className="hidden h-[680px] grid-cols-3 gap-5 md:grid">
+            {cols.map((col, ci) => (
+              <WallColumn key={ci} items={col} down={ci === 1} dur={[46, 52, 40][ci]} />
+            ))}
+          </div>
+          {/* mobile: one column with everything */}
+          <div className="h-[620px] md:hidden">
+            <WallColumn items={all} dur={90} />
+          </div>
         </FadeUp>
       </Container>
     </section>
   );
 }
 
-function Stars({ light = false }: { light?: boolean }) {
+function WallColumn({ items, down = false, dur }: { items: WallItem[]; down?: boolean; dur: number }) {
   return (
-    <div className={`flex gap-0.5 ${light ? "text-glow" : "text-brand"}`}>
+    <div className="vwall h-full overflow-hidden">
+      <div className={`vwall__track ${down ? "vwall__track--down" : ""}`} style={{ ["--dur" as string]: `${dur}s` }}>
+        {[0, 1].map((k) => (
+          <div key={k} className="flex flex-col gap-5 pb-5" aria-hidden={k === 1}>
+            {items.map((it, i) => (
+              <WallCard key={i} it={it} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function WallCard({ it }: { it: WallItem }) {
+  if (it.kind === "quote") {
+    return (
+      <figure className="rounded-[22px] border border-line bg-surface p-6 sm:p-7">
+        <blockquote className="font-display text-[18px] leading-[1.45] tracking-[-0.01em] text-fg">“{it.quote}”</blockquote>
+        <figcaption className="mt-6 text-[14px] leading-snug">
+          <span className="block font-medium text-fg">{it.name}</span>
+          <span className="text-muted">{it.role}</span>
+        </figcaption>
+      </figure>
+    );
+  }
+  return (
+    <Link href={it.href} className="group relative block overflow-hidden rounded-[22px] p-6 text-white sm:p-7">
+      <DuskBg scene={it.scene} shade={0.5} />
+      <p className="relative text-[14px] text-white/70">{it.client}</p>
+      <p className="relative mt-4 font-display text-[46px] leading-none font-medium tracking-[-0.045em]">{it.metric}</p>
+      <p className="relative mt-3 text-[15px] text-white/80">{it.label}</p>
+      <span className="relative mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium">
+        Read the story
+        <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </span>
+    </Link>
+  );
+}
+
+function Stars() {
+  return (
+    <span className="flex gap-0.5 text-brand">
       {[0, 1, 2, 3, 4].map((i) => (
         <svg key={i} className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z" />
         </svg>
       ))}
-    </div>
-  );
-}
-
-function Quote({ t, deep = false }: { t: { quote: string; name: string; role: string; company: string }; deep?: boolean }) {
-  const navy = deep;
-  return (
-    <figure className={`relative flex min-h-[300px] flex-col overflow-hidden rounded-[22px] p-6 sm:p-8 ${navy ? "text-white" : "border border-line bg-surface"}`}>
-      {navy && <DuskBg scene="hills" shade={0.4} />}
-      <div className="relative">
-        <Stars light={navy} />
-      </div>
-      <blockquote className={`relative mt-6 font-display text-[18px] leading-[1.4] tracking-[-0.015em] ${navy ? "" : "text-fg"}`}>“{t.quote}”</blockquote>
-      <figcaption className="relative mt-auto flex items-center gap-3 pt-8">
-        <span className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-[12px] font-semibold ${navy ? "bg-white/15" : "bg-surface-3 text-fg"}`}>
-          {t.name
-            .split(" ")
-            .map((w) => w[0])
-            .slice(0, 2)
-            .join("")}
-        </span>
-        <span className="text-[13.5px] leading-tight">
-          <span className="block font-medium">{t.name}</span>
-          <span className={navy ? "text-white/60" : "text-muted"}>
-            {t.role}, {t.company}
-          </span>
-        </span>
-      </figcaption>
-    </figure>
-  );
-}
-
-function StatCard({ big, label, sub, deep = false }: { big: string; label: string; sub: string; deep?: boolean }) {
-  const navy = deep;
-  return (
-    <div className={`relative flex min-h-[300px] flex-col overflow-hidden rounded-[22px] p-6 sm:p-8 ${navy ? "text-white" : "border border-line bg-surface"}`}>
-      {navy && <DuskBg scene="canyon" shade={0.45} />}
-      <p className="relative text-[12px] tracking-[0.14em] uppercase opacity-60">In numbers</p>
-      <p className="relative mt-auto font-display text-[56px] leading-none font-medium tracking-[-0.05em]">{big}</p>
-      <p className="relative mt-6 text-[15px] font-medium">{label}</p>
-      <p className={`relative mt-1 text-[14px] ${navy ? "text-white/70" : "text-muted"}`}>{sub}</p>
-    </div>
-  );
-}
-
-function Result({ client, text, href, metric }: { client: string; text: string; href: string; metric: string }) {
-  return (
-    <Link href={href} className="group flex min-h-[300px] flex-col rounded-[22px] border border-line bg-surface p-6 transition-colors hover:border-brand/30 sm:p-8">
-      <div className="flex items-center justify-between">
-        <span className="font-display text-[18px] font-medium tracking-[-0.02em]">{client}</span>
-        <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[11.5px] tracking-[0.1em] text-brand uppercase">Result</span>
-      </div>
-      <p className="mt-8 font-display text-[36px] leading-none font-medium tracking-[-0.045em] text-brand">{metric}</p>
-      <p className="mt-4 text-[16px] leading-relaxed text-muted">{text}</p>
-      <span className="mt-auto inline-flex pt-6 items-center gap-1.5 text-[14px] font-medium text-brand">
-        Read the case <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </span>
-    </Link>
+    </span>
   );
 }
 

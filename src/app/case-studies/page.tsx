@@ -24,6 +24,7 @@ export default function CaseStudiesPage() {
 
       <section className="py-16 sm:py-24">
         <Container>
+          <h2 className="sr-only">All case studies</h2>
           <Stagger className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3" gap={0.12}>
             {caseStudies.map((c, i) => (
               <Item key={c.slug}>

@@ -48,9 +48,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
 
       <section className="py-14 sm:py-20">
         <Container>
-          <div className="grid gap-4">
+          <div className="grid min-w-0 grid-cols-1 gap-4 [&>*]:min-w-0">
             <FadeUp>
-              <div className="rounded-[24px] border border-line bg-surface-2 p-3 sm:p-5">
+              <div className="min-w-0 overflow-x-auto rounded-[24px] border border-line bg-surface-2 p-3 sm:p-5">
                 <ToolRenderer slug={t.slug} />
               </div>
             </FadeUp>
