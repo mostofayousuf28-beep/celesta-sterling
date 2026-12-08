@@ -109,9 +109,7 @@ function Ticker() {
             {items.map((t) => (
               <span key={t} className="flex items-center gap-6 pr-6 font-display text-[18px] tracking-[-0.02em] text-fg/70 sm:text-[20px]">
                 {t}
-                <svg className="h-3.5 w-3.5 text-brand" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" />
-                </svg>
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
               </span>
             ))}
           </div>
